@@ -41,6 +41,7 @@ import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { useApp } from '../context/AppContext';
 import { CodingIDE } from '../components/common/CodingIDE';
+import { resolveApiUrl } from '../utils/apiBase';
 
 export const CodingAssessmentsPage = ({ isCandidate = false }) => {
   const { showToast } = useApp();
@@ -95,9 +96,9 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
     setLoading(true);
     try {
       const [asstRes, qbRes, subRes] = await Promise.all([
-        fetch('/api/coding/assessments').then((r) => r.json()).catch(() => ({ data: [] })),
-        fetch('/api/coding/question-banks').then((r) => r.json()).catch(() => ({ data: [] })),
-        fetch('/api/coding/submissions').then((r) => r.json()).catch(() => ({ data: [] }))
+        fetch(resolveApiUrl('/api/coding/assessments')).then((r) => r.json()).catch(() => ({ data: [] })),
+        fetch(resolveApiUrl('/api/coding/question-banks')).then((r) => r.json()).catch(() => ({ data: [] })),
+        fetch(resolveApiUrl('/api/coding/submissions')).then((r) => r.json()).catch(() => ({ data: [] }))
       ]);
 
       if (asstRes?.data) setAssessments(asstRes.data);
@@ -128,7 +129,7 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
 
     setIsVerifyingCode(true);
     try {
-      const res = await fetch('/api/coding/verify-token', {
+      const res = await fetch(resolveApiUrl('/api/coding/verify-token'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ accessCode: code })

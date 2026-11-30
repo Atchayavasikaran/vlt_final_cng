@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Users, Search, ChevronRight, Code2, Video, FileText, FolderKanban, UserCheck, ShieldCheck, Award, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../context/InternContext';
 import { DashboardLayout } from '../components/DashboardLayout';
+import { resolveApiUrl } from '../../utils/apiBase';
 
 interface Intern {
   internId: string;
@@ -66,7 +67,7 @@ export const InternsListPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
-    fetch('/api/interns')
+    fetch(resolveApiUrl('/api/interns'))
       .then(res => res.json())
       .then(data => {
         if (data.success && Array.isArray(data.data)) {

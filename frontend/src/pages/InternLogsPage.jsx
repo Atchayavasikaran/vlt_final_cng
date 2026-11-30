@@ -18,6 +18,7 @@ import {
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { useApp } from '../context/AppContext';
+import { resolveApiUrl } from '../utils/apiBase';
 
 export const InternLogsPage = () => {
   const { showToast } = useApp();
@@ -73,7 +74,7 @@ module.exports = router;`
         ]
       };
 
-      const res = await fetch('/api/review', {
+      const res = await fetch(resolveApiUrl('/api/review'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

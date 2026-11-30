@@ -27,6 +27,7 @@ import {
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { useApp } from '../context/AppContext';
+import { resolveApiUrl } from '../utils/apiBase';
 
 export const ResumeScreenerPage = () => {
   const { showToast } = useApp();
@@ -60,7 +61,7 @@ export const ResumeScreenerPage = () => {
   const fetchJobs = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/screener/jobs');
+      const res = await fetch(resolveApiUrl('/api/screener/jobs'));
       if (res.ok) {
         const data = await res.json();
         setJobs(data);
@@ -84,7 +85,7 @@ export const ResumeScreenerPage = () => {
   const fetchCandidates = async (jobTitle) => {
     if (!jobTitle) return;
     try {
-      const res = await fetch(`/api/screener/jobs/${encodeURIComponent(jobTitle)}/candidates`);
+      const res = await fetch(resolveApiUrl(`/api/screener/jobs/${encodeURIComponent(jobTitle)}/candidates`));
       if (res.ok) {
         const data = await res.json();
         setCandidates(data);
@@ -135,7 +136,7 @@ export const ResumeScreenerPage = () => {
         formData.append('files', file);
       });
 
-      const uploadRes = await fetch(`/api/screener/jobs/${encodeURIComponent(selectedJob)}/upload`, {
+      const uploadRes = await fetch(resolveApiUrl(`/api/screener/jobs/${encodeURIComponent(selectedJob)}/upload`), {
         method: 'POST',
         body: formData
       });
@@ -153,7 +154,7 @@ export const ResumeScreenerPage = () => {
       setScreeningProgress(15);
       setScreeningStage('Extracting document text & structures...');
 
-      const screenRes = await fetch(`/api/screener/jobs/${encodeURIComponent(selectedJob)}/screen`, {
+      const screenRes = await fetch(resolveApiUrl(`/api/screener/jobs/${encodeURIComponent(selectedJob)}/screen`), {
         method: 'POST'
       });
 
@@ -213,7 +214,7 @@ export const ResumeScreenerPage = () => {
         desc: newJob.desc.trim() || 'Role requirements matching Thozhil engineering standards.'
       };
 
-      const res = await fetch('/api/screener/jobs', {
+      const res = await fetch(resolveApiUrl('/api/screener/jobs'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -678,7 +679,7 @@ export const ResumeScreenerPage = () => {
             <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
               <span className="text-[11px] text-slate-400 font-mono">ID: {selectedCandidate.id}</span>
               <a
-                href={`/api/screener/candidates/${selectedCandidate.id}/report`}
+                href={resolveApiUrl(`/api/screener/candidates/${selectedCandidate.id}/report`)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold text-xs hover:bg-blue-500 transition-colors shadow-xs"

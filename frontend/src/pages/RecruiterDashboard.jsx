@@ -22,6 +22,7 @@ import { Avatar } from '../components/ui/Avatar';
 import { BrandLoader } from '../components/common/BrandLoader';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Modal } from '../components/ui/Modal';
+import { resolveApiUrl } from '../utils/apiBase';
 
 const productModules = [
   {
@@ -104,7 +105,7 @@ export const RecruiterDashboard = () => {
     setIsSubmittingVacancy(true);
     try {
       try {
-        await fetch('/api/employer/jobs', {
+        await fetch(resolveApiUrl('/api/employer/jobs'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(vacancyForm)

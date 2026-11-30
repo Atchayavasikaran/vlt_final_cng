@@ -352,7 +352,7 @@ def create_app(
     app.state.database_path = str(database_file)
     app.state.resumes_path = resume_dir
     origins = allowed_origins or [
-        item.strip()
+        item.strip().rstrip("/")
         for item in os.getenv(
             "JOB_PORTAL_ALLOWED_ORIGINS",
             "http://localhost,http://localhost:3000,http://localhost:5173,http://localhost:8080",

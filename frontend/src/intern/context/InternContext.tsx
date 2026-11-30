@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { resolveApiUrl } from '../../utils/apiBase';
 
 export type Role = 'authority' | 'intern' | 'none';
 export type Theme = 'light' | 'dark';
@@ -403,7 +404,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Ping backend server to verify connection
   const checkServerConnection = async () => {
     try {
-      const res = await fetch('/api/', { signal: AbortSignal.timeout(2000) });
+      const res = await fetch(resolveApiUrl('/api/health'), { signal: AbortSignal.timeout(5000) });
       if (res.ok) {
         setIsServerConnected(true);
       } else {
@@ -430,7 +431,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const fetchedDescs: WorkDescription[] = workDescriptions.filter(d => !d.id.startsWith('desc-'));
       for (const proj of projects) {
         try {
-          const res = await fetch(`/api/work-descriptions/${proj.id}`);
+          const res = await fetch(resolveApiUrl(`/api/work-descriptions/${proj.id}`));
           if (res.ok) {
             const data = await res.json();
             const idx = fetchedDescs.findIndex(d => d.id === data.id);
@@ -450,7 +451,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const targetProj = projects.find(p => p.id === selectedProjectId);
         const projAuthorityId = targetProj?.authorityName?.includes('Rivers') ? 'auth-rivers' : 'auth-jenkins';
-        const res = await fetch(`/api/logs/${selectedProjectId}?authorityId=${projAuthorityId}`);
+        const res = await fetch(resolveApiUrl(`/api/logs/${selectedProjectId}?authorityId=${projAuthorityId}`));
         if (res.ok) {
           const logsData = await res.json();
           // For each log, fetch its review if not already embedded
@@ -459,7 +460,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               let review = log.review || null;
               if (!review) {
                 try {
-                  const revRes = await fetch(`/api/logs/${log.id}/review`);
+                  const revRes = await fetch(resolveApiUrl(`/api/logs/${log.id}/review`));
                   if (revRes.ok) {
                     review = await revRes.json();
                   }
@@ -541,7 +542,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       if (isServerConnected) {
         try {
-          const res = await fetch('/api/work-descriptions', {
+          const res = await fetch(resolveApiUrl('/api/work-descriptions'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -594,7 +595,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             files.forEach(file => formData.append('files', file));
           }
 
-        const res = await fetch('/api/logs', {
+        const res = await fetch(resolveApiUrl('/api/logs'), {
           method: 'POST',
           // Do NOT set Content-Type header – browser sets it with correct multipart boundary
           body: formData

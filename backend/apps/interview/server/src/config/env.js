@@ -45,7 +45,7 @@ export const env = {
     serviceRoleKey: envVars.SUPABASE_SECRET_KEY,
   },
   maxFileSize: envVars.MAX_FILE_SIZE,
-  allowedOrigins: envVars.ALLOWED_ORIGINS.split(','),
+  allowedOrigins: envVars.ALLOWED_ORIGINS.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean),
   rateLimitMax: envVars.RATE_LIMIT_MAX || (envVars.NODE_ENV === 'production' ? 200 : 10000),
   jwtSecret: envVars.JWT_SECRET,
 };

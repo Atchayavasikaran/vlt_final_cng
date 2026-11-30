@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Mail, ShieldCheck, FileText, Video, FolderKanban, Code2, CheckCircle, Save } from 'lucide-react';
 import { DashboardLayout } from '../components/DashboardLayout';
+import { resolveApiUrl } from '../../utils/apiBase';
 
 export const InternDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -26,7 +27,7 @@ export const InternDetailPage: React.FC = () => {
 
   useEffect(() => {
     if (!id) return;
-    fetch(`/api/interns/${id}`)
+    fetch(resolveApiUrl(`/api/interns/${id}`))
       .then(res => res.json())
       .then(data => {
         if (data.success && data.data) {
@@ -41,9 +42,13 @@ export const InternDetailPage: React.FC = () => {
   const saveDecision = async () => {
     setIsSaving(true);
     try {
-      const res = await fetch(`/api/interns/${id || 'INT-901'}/decision`, {
+      const token = localStorage.getItem('auth_token') || '';
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const res = await fetch(resolveApiUrl(`/api/interns/${id || 'INT-901'}/decision`), {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ decision: decisionInput, notes: notesInput })
       });
       const data = await res.json();

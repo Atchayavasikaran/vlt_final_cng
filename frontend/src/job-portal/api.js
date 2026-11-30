@@ -1,4 +1,6 @@
-const API_BASE = '/api/job-portal';
+import { resolveApiUrl } from '../utils/apiBase';
+
+const API_BASE = resolveApiUrl('/api/job-portal');
 const TOKEN_KEY = 'thozhil_job_portal_token';
 
 export const getStoredToken = () => sessionStorage.getItem(TOKEN_KEY);

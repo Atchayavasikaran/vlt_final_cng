@@ -68,14 +68,15 @@ export const useLiveInterviewSession = ({
     if (import.meta.env.VITE_WS_URL) {
       return import.meta.env.VITE_WS_URL;
     }
-    // 2. Derive from REST API URL if configured
-    if (import.meta.env.VITE_API_URL) {
+    // 2. Derive from VITE_GATEWAY_URL or VITE_API_URL if configured
+    const configuredBase = import.meta.env.VITE_GATEWAY_URL || import.meta.env.VITE_API_URL;
+    if (configuredBase && configuredBase.startsWith('http')) {
       try {
-        const apiUrl = new URL(import.meta.env.VITE_API_URL);
+        const apiUrl = new URL(configuredBase);
         const wsProtocol = apiUrl.protocol === 'https:' ? 'wss:' : 'ws:';
         return `${wsProtocol}//${apiUrl.host}/ws/live`;
       } catch (e) {
-        console.warn('[useLiveInterview] Failed to parse VITE_API_URL for WebSocket derivation:', e.message);
+        console.warn('[useLiveInterview] Failed to parse gateway/API URL for WebSocket derivation:', e.message);
       }
     }
     // 3. Fallback to same-origin WebSocket proxy (/ws/live is proxied by Vite, Gateway, and Nginx)

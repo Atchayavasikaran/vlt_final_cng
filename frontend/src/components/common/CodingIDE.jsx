@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
+import { resolveApiUrl } from '../../utils/apiBase';
 
 export const SUPPORTED_LANGUAGES = [
   { id: 'javascript', label: 'JavaScript (Node.js)', extension: 'js', defaultCode: '// Write your JavaScript solution here\nfunction solution(input) {\n  // Your code logic\n  return input;\n}\n' },
@@ -158,7 +159,7 @@ export const CodingIDE = ({
         stdin: '',
       };
 
-      const res = await fetch('/api/v1/sandbox/execution/run', {
+      const res = await fetch(resolveApiUrl('/api/v1/sandbox/execution/run'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
