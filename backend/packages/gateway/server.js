@@ -81,13 +81,20 @@ async function supabaseFetch(endpoint, options = {}) {
 
 const PORT = process.env.PORT || 8080;
 
+function normalizeServiceUrl(rawUrl, fallback) {
+  const cleaned = (rawUrl || '').trim().replace(/\/+$/, '');
+  if (!cleaned) return fallback;
+  if (/^https?:\/\//i.test(cleaned)) return cleaned;
+  return `https://${cleaned}`;
+}
+
 const TARGETS = {
-  UNIFIED_UI: process.env.UNIFIED_FRONTEND_URL || 'http://localhost:5173',
-  BACKEND_CORE: process.env.BACKEND_CORE_URL || 'http://localhost:5000',
-  JOB_PORTAL_API: process.env.JOB_PORTAL_API_URL || 'http://localhost:5050',
-  PROJECT_C_API: process.env.PROJECT_C_API_URL || 'http://localhost:5030',
-  RESUME_SCREENER_API: process.env.RESUME_SCREENER_URL || 'http://localhost:5020',
-  SANDBOX_API: process.env.SANDBOX_API_URL || 'http://localhost:8000',
+  UNIFIED_UI: normalizeServiceUrl(process.env.UNIFIED_FRONTEND_URL, 'http://localhost:5173'),
+  BACKEND_CORE: normalizeServiceUrl(process.env.BACKEND_CORE_URL, 'http://localhost:5000'),
+  JOB_PORTAL_API: normalizeServiceUrl(process.env.JOB_PORTAL_API_URL, 'http://localhost:5050'),
+  PROJECT_C_API: normalizeServiceUrl(process.env.PROJECT_C_API_URL, 'http://localhost:5030'),
+  RESUME_SCREENER_API: normalizeServiceUrl(process.env.RESUME_SCREENER_URL, 'http://localhost:5020'),
+  SANDBOX_API: normalizeServiceUrl(process.env.SANDBOX_API_URL, 'http://localhost:8000'),
 };
 
 // Canonical In-Memory Intern Data Storage
@@ -602,7 +609,19 @@ const server = http.createServer(async (req, res) => {
 
   // 3. Upstream Forwarding Proxy (supports both http:// and https:// upstreams)
   const targetUrl = getUpstreamTarget(req.url || '/', req);
-  const targetParsed = new URL(targetUrl);
+  let targetParsed;
+  try {
+    targetParsed = new URL(targetUrl);
+  } catch (urlErr) {
+    res.writeHead(502, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      success: false,
+      error: 'Bad Gateway',
+      message: `Invalid upstream URL configured (${targetUrl}): ${urlErr.message}`,
+      path: req.url
+    }));
+    return;
+  }
   const isHttps = targetParsed.protocol === 'https:';
   const transport = isHttps ? https : http;
 
