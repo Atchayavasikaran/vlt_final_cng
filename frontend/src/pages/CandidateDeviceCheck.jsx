@@ -559,7 +559,7 @@ export const CandidateDeviceCheck = () => {
                   </span>
                 </div>
 
-                <div className="mt-3 flex items-center space-x-2 shrink-0">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                   <button
                     type="button"
                     onClick={() => {

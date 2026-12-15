@@ -1,0 +1,47 @@
+/**
+ * THOZHIL Three-Layer Design Token Architecture (Primitive -> Semantic -> Component)
+ * Following design-system & ui-ux-pro-max token rules for light-first enterprise trust.
+ */
+:root {
+  /* ── 1. Primitive Tokens ─────────────────────────────────── */
+  --tz-cobalt-50: #eff6ff;
+  --tz-cobalt-100: #eaf2fe;
+  --tz-cobalt-200: #bfdbfe;
+  --tz-cobalt-600: #0062d1;
+  --tz-cobalt-700: #004ea8;
+  --tz-cobalt-800: #003d85;
+
+  --tz-slate-0: #ffffff;
+  --tz-slate-50: #f8fafc;
+  --tz-slate-100: #f5f7fa;
+  --tz-slate-200: #e5e7eb;
+  --tz-slate-500: #6b7280;
+  --tz-slate-600: #4b5563;
+  --tz-slate-900: #111827;
+  --tz-slate-950: #0f172a;
+
+  /* ── 2. Semantic Tokens ──────────────────────────────────── */
+  --tz-bg-canvas: var(--tz-slate-0);
+  --tz-bg-subtle: var(--tz-slate-50);
+  --tz-bg-muted: var(--tz-slate-100);
+  --tz-bg-brand-soft: var(--tz-cobalt-100);
+  --tz-bg-terminal: var(--tz-slate-950);
+
+  --tz-text-primary: var(--tz-slate-900);
+  --tz-text-secondary: var(--tz-slate-600);
+  --tz-text-muted: var(--tz-slate-500);
+  --tz-text-brand: var(--tz-cobalt-600);
+
+  --tz-border-default: var(--tz-slate-200);
+  --tz-border-brand: var(--tz-cobalt-200);
+  --tz-focus-ring: rgba(0, 98, 209, 0.25);
+
+  /* ── 3. Component Tokens ─────────────────────────────────── */
+  --tz-card-radius: 16px;
+  --tz-pill-radius: 9999px;
+  --tz-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --tz-shadow-elevated: 0 12px 28px rgba(15, 23, 42, 0.06);
+  --tz-duration-fast: 150ms;
+  --tz-duration-normal: 200ms;
+  --tz-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}

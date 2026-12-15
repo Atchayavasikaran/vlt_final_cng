@@ -1,5 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { FluentProvider } from '@fluentui/react-components';
+import { thozhilLightTheme } from './config/fluentTheme';
 import { AuthProvider } from './context/AuthContext';
 import { ThozhilAuthProvider } from './context/ThozhilAuthContext';
 import { AppProvider } from './context/AppContext';
@@ -76,11 +78,12 @@ const InternDetailPage   = lazy(() => import('./intern/pages/InternDetailPage').
 // ─── Shell ─────────────────────────────────────────────────────────────────────
 function App() {
   return (
-    <AuthProvider>
-      <ThozhilAuthProvider>
-        <AppProvider>
-          <InternProvider>
-            <BrowserRouter>
+    <FluentProvider theme={thozhilLightTheme} style={{ backgroundColor: 'transparent', minHeight: '100vh' }}>
+      <AuthProvider>
+        <ThozhilAuthProvider>
+          <AppProvider>
+            <InternProvider>
+              <BrowserRouter>
               <SmoothScrollProvider>
                 <Suspense fallback={<PageShell />}>
                   <Routes>
@@ -191,6 +194,7 @@ function App() {
         </AppProvider>
       </ThozhilAuthProvider>
     </AuthProvider>
+    </FluentProvider>
   );
 }
 

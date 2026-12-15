@@ -21,9 +21,15 @@ const DISABLED_ROUTE_PREFIXES = [
   '/recruiter',
   '/candidate',
   '/intern',
+  '/interns',
   '/authority',
   '/interviews',
   '/reports',
+  '/job-portal',
+  '/history',
+  '/project-analysis',
+  '/employer',
+  '/login',
 ];
 
 export const SmoothScrollProvider = ({ children }) => {
@@ -37,13 +43,27 @@ export const SmoothScrollProvider = ({ children }) => {
   );
 
   useEffect(() => {
+    const html = document.documentElement;
+    if (isDashboardRoute) {
+      if (lenisRef.current) {
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+        setLenisInstance(null);
+      }
+      html.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped');
+      html.style.overflow = '';
+      document.body.style.overflow = '';
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+
     // Check user preference for reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
-      return;
+      return undefined;
     }
 
-    // Initialize Lenis with tuned parameters
+    // Initialize Lenis only on public marketing pages
     const lenis = new Lenis({
       lerp: MOTION_CONFIG.lenis.lerp,
       duration: MOTION_CONFIG.lenis.duration,
@@ -71,30 +91,27 @@ export const SmoothScrollProvider = ({ children }) => {
       gsap.ticker.remove(tickerCallback);
       lenis.destroy();
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      html.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped');
       lenisRef.current = null;
       setLenisInstance(null);
     };
-  }, []);
+  }, [isDashboardRoute]);
 
-  // Handle route change: scroll to top and refresh ScrollTrigger
+  // Handle route change within active context: scroll to top and refresh ScrollTrigger
   useEffect(() => {
-    const lenis = lenisRef.current;
-    if (!lenis) {
+    if (isDashboardRoute) {
       window.scrollTo(0, 0);
-      return;
+      return undefined;
     }
 
-    if (isDashboardRoute) {
-      // Disable Lenis on complex workspaces (Monaco, live interview, dashboards)
-      lenis.stop();
-      window.scrollTo(0, 0);
-    } else {
-      // Enable Lenis on public marketing pages
+    const lenis = lenisRef.current;
+    if (lenis) {
       lenis.start();
       lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
     }
 
-    // Refresh ScrollTrigger after DOM renders new route
     const timeout = setTimeout(() => {
       ScrollTrigger.refresh();
     }, 100);

@@ -26,25 +26,25 @@ import { resolveApiUrl } from '../utils/apiBase';
 
 const productModules = [
   {
-    name: 'AI Project Analyser',
+    name: 'Project Analyser',
     description: 'Review project deliverables, code diffs, and sprint progress.',
     icon: FileText,
     destination: '/recruiter/intern-logs',
   },
   {
-    name: 'AI Video Interviewer',
+    name: 'Video Interviewer',
     description: 'Create interviews and review candidate assessment results.',
     icon: Video,
     destination: '/recruiter/interviews',
   },
   {
-    name: 'AI Resume Screener',
+    name: 'Resume Screener',
     description: 'Review resumes against role requirements and organize candidates.',
     icon: FileCheck2,
     destination: '/recruiter/resume-screener',
   },
   {
-    name: 'AI Coding Interviewer',
+    name: 'Coding Interviewer',
     description: 'Set coding assessments and review candidate submissions.',
     icon: Code2,
     destination: '/recruiter/coding-assessments',
@@ -70,7 +70,7 @@ export const RecruiterDashboard = () => {
     type: 'Full-Time',
     experience: '3 - 6 Years',
     salary: '₹18 - 28 LPA',
-    evaluationTrack: 'Resume Screening + Code Sandbox + AI Video Interview',
+    evaluationTrack: 'Resume Screening + Code Sandbox + Video Interview',
     description: '',
   });
   const [recentVacancies, setRecentVacancies] = useState([
@@ -132,7 +132,7 @@ export const RecruiterDashboard = () => {
         type: 'Full-Time',
         experience: '3 - 6 Years',
         salary: '₹18 - 28 LPA',
-        evaluationTrack: 'Resume Screening + Code Sandbox + AI Video Interview',
+        evaluationTrack: 'Resume Screening + Code Sandbox + Video Interview',
         description: '',
       });
     } catch (err) {
@@ -224,12 +224,12 @@ export const RecruiterDashboard = () => {
   ];
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col min-w-0 w-full text-left font-sans text-slate-900 touch-pan-y">
       
       {/* 1. Clean Executive Operations Header */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center space-x-2">
+      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+        <div className="space-y-1 min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
               Recruitment Overview
             </h1>
@@ -243,7 +243,7 @@ export const RecruiterDashboard = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center space-x-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 min-w-0">
           <Button
             onClick={() => setIsVacancyModalOpen(true)}
             size="sm"
@@ -284,7 +284,7 @@ export const RecruiterDashboard = () => {
           <span className="text-xs font-medium text-slate-500">5 platform modules</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5 touch-pan-y" style={{ touchAction: 'pan-y' }}>
           {productModules.map((module) => {
             const Icon = module.icon;
             return (
@@ -292,7 +292,7 @@ export const RecruiterDashboard = () => {
                 type="button"
                 key={module.name}
                 onClick={() => navigate(module.destination)}
-                className="group thozhil-card flex min-h-56 flex-col justify-between p-5 text-left transition hover:border-thozhil hover:shadow-md"
+                className="group thozhil-card flex min-h-56 min-w-0 flex-col justify-between p-5 text-left transition-[border-color,box-shadow] hover:border-thozhil hover:shadow-md touch-pan-y"
               >
                 <span>
                   <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-thozhil-soft text-thozhil transition-colors group-hover:bg-thozhil group-hover:text-white">
@@ -330,7 +330,7 @@ export const RecruiterDashboard = () => {
           </div>
           <div className="mt-3">
             <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-slate-900">
+              <span className="text-2xl font-bold text-slate-900 tabular-nums">
                 {kpis.activeInterviews || intList.length || 0}
               </span>
               <span className="text-[11px] font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
@@ -351,7 +351,7 @@ export const RecruiterDashboard = () => {
           </div>
           <div className="mt-3">
             <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-slate-900">
+              <span className="text-2xl font-bold text-slate-900 tabular-nums">
                 {candList.length}
               </span>
               <span className="text-[11px] font-medium text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
@@ -372,7 +372,7 @@ export const RecruiterDashboard = () => {
           </div>
           <div className="mt-3">
             <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-slate-900">
+              <span className="text-2xl font-bold text-slate-900 tabular-nums">
                 {evaluatedCandidates.length}
               </span>
               <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
@@ -393,7 +393,7 @@ export const RecruiterDashboard = () => {
           </div>
           <div className="mt-3">
             <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-slate-900">
+              <span className="text-2xl font-bold text-slate-900 tabular-nums">
                 {avgScore > 0 ? `${avgScore}%` : '—'}
               </span>
               <span className="text-[11px] font-medium text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
@@ -427,36 +427,37 @@ export const RecruiterDashboard = () => {
           {pipelineStages.map((stage) => {
             const percentage = candList.length > 0 ? Math.round((stage.count / candList.length) * 100) : 0;
             return (
-              <div
+              <button
+                type="button"
                 key={stage.id}
                 onClick={() => navigate('/recruiter/candidates')}
-                className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-slate-300 transition-colors cursor-pointer space-y-2.5"
+                className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-[#0062D1] transition-colors cursor-pointer space-y-2.5 text-left w-full focus-visible:ring-2 focus-visible:ring-[#0062D1]/30 focus-visible:outline-none"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-800">
                     {stage.label}
                   </span>
-                  <span className={`text-[10px] font-medium px-2 py-0.5 rounded border ${stage.badgeColor}`}>
+                  <span className={`text-[10px] font-medium px-2 py-0.5 rounded border tabular-nums ${stage.badgeColor}`}>
                     {percentage}%
                   </span>
                 </div>
 
                 <div>
                   <div className="flex items-baseline space-x-1.5">
-                    <span className="text-xl font-bold text-slate-900">{stage.count}</span>
+                    <span className="text-xl font-bold text-slate-900 tabular-nums">{stage.count}</span>
                     <span className="text-xs text-slate-500">candidates</span>
                   </div>
                   <span className="text-[11px] text-slate-400 block mt-0.5">{stage.desc}</span>
                 </div>
 
                 {/* Progress Track */}
-                <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${stage.trackColor} transition-all duration-300`}
+                <span className="block w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <span
+                    className={`block h-full rounded-full ${stage.trackColor} transition-[width] duration-300`}
                     style={{ width: `${Math.max(percentage, 4)}%` }}
                   />
-                </div>
-              </div>
+                </span>
+              </button>
             );
           })}
         </div>
@@ -504,9 +505,9 @@ export const RecruiterDashboard = () => {
                 return (
                   <div 
                     key={cand.id} 
-                    className="p-3.5 hover:bg-slate-50/80 transition-colors flex items-center justify-between gap-3 group"
+                    className="p-3.5 hover:bg-slate-50/80 transition-colors flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 group"
                   >
-                    <div className="flex items-center space-x-3 min-w-0 pr-2">
+                    <div className="flex items-center space-x-3 min-w-0 flex-1 pr-2">
                       <Avatar name={cand.name} size="sm" />
 
                       <div className="flex flex-col min-w-0 text-left">
@@ -519,7 +520,7 @@ export const RecruiterDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center space-x-2.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                       {isEvaluated ? (
                         <>
                           <div className="text-right">
@@ -663,11 +664,11 @@ export const RecruiterDashboard = () => {
               </span>
             </div>
             <p className="text-xs text-slate-500 mt-1">
-              Live corporate listings published to Seek Thozhil marketplace with autonomous AI assessment routing.
+              Live corporate listings published to Seek Thozhil marketplace with structured assessment routing.
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Button
               onClick={() => navigate('/job-portal')}
               size="xs"
@@ -737,7 +738,7 @@ export const RecruiterDashboard = () => {
       >
         <form onSubmit={handleCreateVacancy} className="space-y-4 text-left">
           <p className="text-xs text-slate-500">
-            Publish an active job opening directly to the Seek Thozhil marketplace and configure automated autonomous evaluation workflows.
+            Publish an active job opening directly to the Seek Thozhil marketplace and configure structured evaluation workflows.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -829,20 +830,20 @@ export const RecruiterDashboard = () => {
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Autonomous Evaluation Pipeline
+              Structured Evaluation Pipeline
             </label>
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 space-y-1.5">
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                <span>AI Resume Screener (Sub-second qualification match)</span>
+                <span>Resume Screener (Sub-second qualification match)</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                <span>AI Coding Interviewer (Isolated Docker runtime)</span>
+                <span>Coding Interviewer (Isolated Docker runtime)</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                <span>AI Video Interviewer (Conversational speech & proctoring)</span>
+                <span>Video Interviewer (Conversational speech & proctoring)</span>
               </div>
             </div>
           </div>

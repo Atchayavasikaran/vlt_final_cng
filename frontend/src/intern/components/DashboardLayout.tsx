@@ -1,31 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { 
-  History, 
-  LogOut, 
-  Moon, 
-  Sun, 
-  LayoutDashboard, 
-  Users, 
-  FileText, 
-  Code2, 
-  Video, 
-  UserCheck, 
-  ChevronRight,
-  ChevronDown,
-  FileCheck2,
-  FolderKanban,
-  Briefcase,
-  MoreVertical,
-  User,
-  Menu,
-  X,
-  GitBranch,
-  BarChart3,
-  PlusCircle,
-  PlayCircle,
-  CheckCircle2
-} from 'lucide-react';
+import {
+  HistoryRegular,
+  SignOutRegular,
+  WeatherMoonRegular,
+  WeatherSunnyRegular,
+  GridRegular,
+  PeopleRegular,
+  DocumentTextRegular,
+  CodeRegular,
+  VideoRegular,
+  PersonAvailableRegular,
+  ChevronRightRegular,
+  ChevronDownRegular,
+  DocumentCheckmarkRegular,
+  FolderBriefcaseRegular,
+  BriefcaseRegular,
+  MoreVerticalRegular,
+  PersonRegular,
+  NavigationRegular,
+  DismissRegular,
+  BranchForkRegular,
+  DataBarVerticalRegular,
+  AddCircleRegular,
+  PlayCircleRegular,
+  CheckmarkCircleRegular,
+} from '@fluentui/react-icons';
 import { useApp } from '../context/InternContext';
 import { useAuth } from '../../context/AuthContext';
 import { useThozhilAuth } from '../../context/ThozhilAuthContext';
@@ -113,97 +113,97 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
   const productModules: ProductModule[] = role === 'authority' ? [
     {
       id: 'loglense',
-      name: 'AI Project Analyser',
+      name: 'Project Analyser',
       badge: 'Sprint Review',
-      icon: <GitBranch size={16} />,
+      icon: <BranchForkRegular className="w-4 h-4" />,
       defaultPath: '/authority',
       matchPrefixes: ['/authority', '/project-analysis', '/history', '/interns'],
       subItems: [
-        { name: 'Authority Panel', path: '/authority', icon: <LayoutDashboard size={14} /> },
-        { name: 'Sprint Log History', path: '/history', icon: <History size={14} /> },
-        { name: 'Contributor Directory', path: '/interns', icon: <Users size={14} /> }
+        { name: 'Authority Panel', path: '/authority', icon: <GridRegular className="w-3.5 h-3.5" /> },
+        { name: 'Sprint Log History', path: '/history', icon: <HistoryRegular className="w-3.5 h-3.5" /> },
+        { name: 'Contributor Directory', path: '/interns', icon: <PeopleRegular className="w-3.5 h-3.5" /> }
       ]
     },
     {
       id: 'resume',
-      name: 'AI Resume Screener',
-      icon: <FileCheck2 size={16} />,
+      name: 'Resume Screener',
+      icon: <DocumentCheckmarkRegular className="w-4 h-4" />,
       defaultPath: '/recruiter/resume-screener',
       matchPrefixes: ['/recruiter/resume-screener', '/resume'],
       subItems: [
-        { name: 'Resume Screening Hub', path: '/recruiter/resume-screener', icon: <FileCheck2 size={14} /> }
+        { name: 'Resume Screening Hub', path: '/recruiter/resume-screener', icon: <DocumentCheckmarkRegular className="w-3.5 h-3.5" /> }
       ]
     },
     {
       id: 'interview',
-      name: 'AI Video Interviewer',
-      icon: <Video size={16} />,
+      name: 'Video Interviewer',
+      icon: <VideoRegular className="w-4 h-4" />,
       defaultPath: '/recruiter/interviews',
       matchPrefixes: ['/recruiter'],
       subItems: [
-        { name: 'Interviews List', path: '/recruiter/interviews', icon: <Video size={14} /> },
-        { name: 'Create Assessment', path: '/recruiter/interviews/new', icon: <PlusCircle size={14} /> },
-        { name: 'Candidates Pool', path: '/recruiter/candidates', icon: <Users size={14} /> },
-        { name: 'Question Library', path: '/recruiter/questions', icon: <FolderKanban size={14} /> },
-        { name: 'Templates', path: '/recruiter/templates', icon: <FileText size={14} /> },
-        { name: 'Analytics', path: '/recruiter/analytics', icon: <BarChart3 size={14} /> },
-        { name: 'Command Center', path: '/recruiter', icon: <LayoutDashboard size={14} /> }
+        { name: 'Interviews List', path: '/recruiter/interviews', icon: <VideoRegular className="w-3.5 h-3.5" /> },
+        { name: 'Create Assessment', path: '/recruiter/interviews/new', icon: <AddCircleRegular className="w-3.5 h-3.5" /> },
+        { name: 'Candidates Pool', path: '/recruiter/candidates', icon: <PeopleRegular className="w-3.5 h-3.5" /> },
+        { name: 'Question Library', path: '/recruiter/questions', icon: <FolderBriefcaseRegular className="w-3.5 h-3.5" /> },
+        { name: 'Templates', path: '/recruiter/templates', icon: <DocumentTextRegular className="w-3.5 h-3.5" /> },
+        { name: 'Analytics', path: '/recruiter/analytics', icon: <DataBarVerticalRegular className="w-3.5 h-3.5" /> },
+        { name: 'Command Center', path: '/recruiter', icon: <GridRegular className="w-3.5 h-3.5" /> }
       ]
     },
     {
       id: 'coding',
-      name: 'AI Coding Interviewer',
-      icon: <Code2 size={16} />,
+      name: 'Coding Interviewer',
+      icon: <CodeRegular className="w-4 h-4" />,
       defaultPath: '/recruiter/coding-assessments',
       matchPrefixes: ['/recruiter/coding-assessments', '/coding'],
       subItems: [
-        { name: 'Coding Assessments', path: '/recruiter/coding-assessments', icon: <Code2 size={14} /> }
+        { name: 'Coding Assessments', path: '/recruiter/coding-assessments', icon: <CodeRegular className="w-3.5 h-3.5" /> }
       ]
     }
   ] : [
     {
       id: 'loglense',
-      name: 'AI Project Analyser',
+      name: 'Project Analyser',
       badge: 'Sprint Review',
-      icon: <GitBranch size={16} />,
+      icon: <BranchForkRegular className="w-4 h-4" />,
       defaultPath: '/intern',
       matchPrefixes: ['/intern', '/project-analysis', '/history', '/interns'],
       subItems: [
-        { name: 'Candidate Dashboard', path: '/intern', icon: <LayoutDashboard size={14} /> },
-        { name: 'Sprint Log History', path: '/history', icon: <History size={14} /> },
-        { name: 'My Profile', path: '/interns', icon: <Users size={14} /> }
+        { name: 'Candidate Dashboard', path: '/intern', icon: <GridRegular className="w-3.5 h-3.5" /> },
+        { name: 'Sprint Log History', path: '/history', icon: <HistoryRegular className="w-3.5 h-3.5" /> },
+        { name: 'My Profile', path: '/interns', icon: <PeopleRegular className="w-3.5 h-3.5" /> }
       ]
     },
     {
       id: 'resume',
-      name: 'AI Resume Screener',
-      icon: <FileCheck2 size={16} />,
+      name: 'Resume Screener',
+      icon: <DocumentCheckmarkRegular className="w-4 h-4" />,
       defaultPath: '/candidate/resume-check',
       matchPrefixes: ['/candidate/resume-check', '/resume'],
       subItems: [
-        { name: 'Resume Fit Analysis', path: '/candidate/resume-check', icon: <FileCheck2 size={14} /> }
+        { name: 'Resume Fit Analysis', path: '/candidate/resume-check', icon: <DocumentCheckmarkRegular className="w-3.5 h-3.5" /> }
       ]
     },
     {
       id: 'interview',
-      name: 'AI Video Interviewer',
-      icon: <Video size={16} />,
+      name: 'Video Interviewer',
+      icon: <VideoRegular className="w-4 h-4" />,
       defaultPath: '/candidate',
       matchPrefixes: ['/candidate'],
       subItems: [
-        { name: 'My Assessments', path: '/candidate', icon: <Video size={14} /> },
-        { name: 'Practice Workspace', path: '/candidate/practice', icon: <PlayCircle size={14} /> },
-        { name: 'Hardware & Device Check', path: '/candidate/device-check', icon: <CheckCircle2 size={14} /> }
+        { name: 'My Assessments', path: '/candidate', icon: <VideoRegular className="w-3.5 h-3.5" /> },
+        { name: 'Practice Workspace', path: '/candidate/practice', icon: <PlayCircleRegular className="w-3.5 h-3.5" /> },
+        { name: 'Hardware & Device Check', path: '/candidate/device-check', icon: <CheckmarkCircleRegular className="w-3.5 h-3.5" /> }
       ]
     },
     {
       id: 'coding',
-      name: 'AI Coding Interviewer',
-      icon: <Code2 size={16} />,
+      name: 'Coding Interviewer',
+      icon: <CodeRegular className="w-4 h-4" />,
       defaultPath: '/candidate/coding-workspace',
       matchPrefixes: ['/candidate/coding-workspace', '/coding'],
       subItems: [
-        { name: 'Coding Workspace', path: '/candidate/coding-workspace', icon: <Code2 size={14} /> }
+        { name: 'Coding Workspace', path: '/candidate/coding-workspace', icon: <CodeRegular className="w-3.5 h-3.5" /> }
       ]
     }
   ];
@@ -218,7 +218,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
   const isLogLenseActive = currentPath === '/authority' || currentPath === '/intern' || currentPath === '/history' || currentPath.startsWith('/interns') || currentPath === '/project-analysis';
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col md:flex-row transition-colors duration-200 font-sans">
+    <div className="min-h-screen md:h-screen md:overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col md:flex-row transition-colors duration-200 font-sans">
 
       {isMobileMenuOpen && (
         <button
@@ -247,8 +247,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
         {/* Section Label */}
         <div className="pt-4 px-4 pb-1">
-          <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-            PRODUCT SUITE
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            Product suite
           </span>
         </div>
 
@@ -266,26 +266,26 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                   type="button"
                   onClick={() => toggleModule(module.id)}
                   className={`
-                    w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-xl transition-all duration-150 cursor-pointer
+                    w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-xl transition-colors duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0062D1]/30 focus-visible:outline-none
                     ${isModuleActive
-                      ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 shadow-2xs font-bold'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100/70 dark:hover:bg-slate-800/60'
+                      ? 'bg-[#EAF2FE] text-[#0062D1] dark:bg-blue-950/40 dark:text-blue-300 font-bold'
+                      : 'text-slate-700 dark:text-slate-300 hover:bg-[#F5F7FA] dark:hover:bg-slate-800/60'
                     }
                   `}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={isModuleActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}>
+                    <span className={isModuleActive ? 'text-[#0062D1] dark:text-blue-400' : 'text-slate-400'}>
                       {module.icon}
                     </span>
                     <span className="tracking-tight">{module.name}</span>
                     {module.badge && (
-                      <span className="rounded bg-blue-100/80 px-1.5 py-0.2 text-[9px] font-bold text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">
+                      <span className="rounded bg-blue-100/80 px-1.5 py-0.2 text-[9px] font-bold text-[#0062D1] dark:bg-blue-900/60 dark:text-blue-300">
                         {module.badge}
                       </span>
                     )}
                   </div>
                   <div className="text-slate-400">
-                    {isModuleOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                    {isModuleOpen ? <ChevronDownRegular className="w-3.5 h-3.5" /> : <ChevronRightRegular className="w-3.5 h-3.5" />}
                   </div>
                 </button>
 
@@ -333,13 +333,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
               setIsMobileMenuOpen(false);
               navigate('/job-portal');
             }}
-            className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+            className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#0062D1]/30 focus-visible:outline-none ${
               currentPath.startsWith('/job-portal')
-                ? 'bg-blue-50 text-blue-700 font-bold dark:bg-blue-950/40 dark:text-blue-300'
-                : 'text-slate-700 hover:bg-slate-100/70 dark:text-slate-300 dark:hover:bg-slate-800/60'
+                ? 'bg-[#EAF2FE] text-[#0062D1] font-bold dark:bg-blue-950/40 dark:text-blue-300'
+                : 'text-slate-700 hover:bg-[#F5F7FA] dark:text-slate-300 dark:hover:bg-slate-800/60'
             }`}
           >
-            <Briefcase size={16} className={currentPath.startsWith('/job-portal') ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'} />
+            <BriefcaseRegular className={`w-4 h-4 ${currentPath.startsWith('/job-portal') ? 'text-[#0062D1] dark:text-blue-400' : 'text-slate-400'}`} />
             <span className="truncate">Seek Thozhil - Job Platform</span>
           </button>
         </nav>
@@ -366,10 +366,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
               <button
                 type="button"
                 onClick={() => setShowUserMenu(!showUserMenu)}
+                aria-label="Account options"
                 className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                 title="Account Options"
               >
-                <MoreVertical size={16} />
+                <MoreVerticalRegular className="w-4 h-4" />
               </button>
             </div>
 
@@ -387,7 +388,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                   }}
                   className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-left cursor-pointer"
                 >
-                  <User size={13} className="text-blue-600" />
+                  <PersonRegular className="w-3.5 h-3.5 text-[#0062D1]" />
                   <span>View Profile & Directory</span>
                 </button>
                 <button
@@ -398,7 +399,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                   }}
                   className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-left cursor-pointer"
                 >
-                  <Briefcase size={13} className="text-blue-600" />
+                  <BriefcaseRegular className="w-3.5 h-3.5 text-[#0062D1]" />
                   <span>Switch to {role === 'authority' ? 'Candidate Space' : 'Authority Hub'}</span>
                 </button>
                 <div className="my-1 border-t border-slate-100 dark:border-slate-700" />
@@ -407,7 +408,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                   onClick={handleLogout}
                   className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors text-left font-medium cursor-pointer"
                 >
-                  <LogOut size={13} />
+                  <SignOutRegular className="w-3.5 h-3.5" />
                   <span>Sign out</span>
                 </button>
               </div>
@@ -420,14 +421,18 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
             onClick={handleLogout}
             className="w-full py-2 px-3 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600 transition-colors text-xs font-semibold gap-2 text-slate-600 dark:text-slate-300 shadow-2xs cursor-pointer"
           >
-            <LogOut size={13} />
+            <SignOutRegular className="w-3.5 h-3.5" />
             <span>Sign out</span>
           </button>
         </div>
       </aside>
 
       {/* ── Main Content Area ── */}
-      <div data-lenis-prevent className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      <div
+        data-lenis-prevent
+        className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-y-auto overscroll-y-contain touch-pan-y"
+        style={{ touchAction: 'pan-y' }}
+      >
 
         {/* Top Header */}
         <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:px-8">
@@ -440,20 +445,21 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
               onClick={() => setIsMobileMenuOpen((open) => !open)}
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden"
             >
-              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              {isMobileMenuOpen ? <DismissRegular className="w-[18px] h-[18px]" /> : <NavigationRegular className="w-[18px] h-[18px]" />}
             </button>
             {isLogLenseActive ? (
               <>
-                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider hidden sm:inline">
-                  Active Project
+                <label htmlFor="active-project-select" className="text-[11px] font-semibold text-slate-500 hidden sm:inline">
+                  Active project
                 </label>
                 <select
+                  id="active-project-select"
                   value={selectedProjectId}
                   onChange={(e) => {
                     setSelectedProjectId(e.target.value);
                     navigate(role === 'authority' ? '/authority' : '/intern');
                   }}
-                  className="max-w-[170px] rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs transition-all focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 sm:max-w-[220px]"
+                  className="max-w-[170px] rounded-lg border border-slate-200 bg-[#F5F7FA] px-2.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs transition-colors focus-visible:ring-2 focus-visible:ring-[#0062D1]/30 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 sm:max-w-[220px]"
                 >
                   {projects.map((proj) => (
                     <option key={proj.id} value={proj.id}>
@@ -468,12 +474,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                 <span className="hidden text-slate-300 sm:inline">/</span>
                 <span className="truncate text-xs font-bold text-slate-900 dark:text-white">
                   {currentPath.includes('resume') 
-                    ? 'AI Resume Screener' 
+                    ? 'Resume Screener' 
                     : currentPath.includes('coding') 
-                    ? 'AI Coding Interviewer' 
+                    ? 'Coding Interviewer' 
                     : currentPath.includes('job-portal')
                     ? 'Seek Thozhil - Job Seeking Platform'
-                    : 'AI Video Interviewer'}
+                    : 'Video Interviewer'}
                 </span>
               </div>
             )}
@@ -491,18 +497,19 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
               className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               title="Click to switch persona"
             >
-              <UserCheck className="w-3.5 h-3.5 text-blue-600" />
-              <span className="hidden sm:inline">Role: <strong className="capitalize text-slate-900 dark:text-white">{role}</strong> <span className="ml-0.5 text-[10px] font-normal text-blue-600">(Switch)</span></span>
+              <PersonAvailableRegular className="w-3.5 h-3.5 text-[#0062D1]" />
+              <span className="hidden sm:inline">Role: <strong className="capitalize text-slate-900 dark:text-white">{role}</strong> <span className="ml-0.5 text-[10px] font-normal text-[#0062D1]">(Switch)</span></span>
               <span className="capitalize sm:hidden">{role}</span>
             </button>
 
             <button
               type="button"
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
               className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:text-slate-400 transition-colors cursor-pointer"
               title="Toggle Appearance"
             >
-              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+              {theme === 'light' ? <WeatherMoonRegular className="w-4 h-4" /> : <WeatherSunnyRegular className="w-4 h-4" />}
             </button>
           </div>
         </header>

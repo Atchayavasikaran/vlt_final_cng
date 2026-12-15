@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
   Plus,
   Play,
   Code2,
@@ -632,13 +631,12 @@ export function solve(input) {
     <div className="space-y-6 flex-grow flex flex-col max-w-5xl mx-auto w-full p-4 sm:p-6 lg:p-8 text-left font-sans text-slate-900 pb-16">
       
       {/* Top Banner */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-md border border-blue-200 flex items-center space-x-1">
-                <Sparkles className="w-3 h-3 text-blue-600" />
-                <span>Interactive Practice Sandbox</span>
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4 min-w-0">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+          <div className="space-y-1.5 min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-md border border-blue-200">
+                Interactive Practice Sandbox
               </span>
               <span className="text-slate-300">•</span>
               <span className="text-xs text-slate-500 font-medium">100% Private & Ungraded</span>
@@ -651,7 +649,7 @@ export function solve(input) {
             </p>
           </div>
 
-          <div className="flex items-center space-x-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
             <Button
               onClick={() => setActiveTab('create')}
               variant={activeTab === 'create' ? 'primary' : 'secondary'}

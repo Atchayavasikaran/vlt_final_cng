@@ -1,53 +1,73 @@
 /* Fonts are loaded via <link> in index.html with font-display=swap */
+@import './styles/design-tokens.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* Thozhil Blue & White Core Brand Palette (ref: thozhil.in) */
-    --thozhil-brand: #0052cc;        /* Royal Sapphire Blue */
-    --thozhil-brand-hover: #0747a6;  /* Deep Ocean Blue */
-    --thozhil-brand-strong: #0a192f; /* Deep Midnight Navy */
-    --thozhil-brand-soft: #f0f5ff;   /* Soft Ice Blue Surface */
-    --thozhil-blue-accent: #2563eb;  /* Electric Blue */
-    --thozhil-blue-light: #e0edff;   /* Subtle Blue Border / Accent */
-    
-    --thozhil-ink: #0f172a;          /* Slate 900 for high-contrast typography */
-    --thozhil-text: #334155;         /* Slate 700 for body reading */
-    --thozhil-muted: #64748b;        /* Slate 500 for captions & metadata */
-    --thozhil-background: #ffffff;   /* Pure White Canvas */
-    --thozhil-surface: #ffffff;      /* White Surface */
-    --thozhil-surface-subtle: #f8fafd; /* Clean Cool Off-White */
-    --thozhil-border: #e2e8f0;       /* Hairline Border */
-    --thozhil-border-subtle: #f1f5f9;/* Soft Divider */
-    --thozhil-focus: rgba(0, 82, 204, 0.25);
+  button,
+  a,
+  select {
+    touch-action: manipulation;
+  }
 
-    /* VLT Monochrome/Navy Accents */
-    --black: #0a192f;
-    --white: #ffffff;
-    --n-950: #071324;
-    --n-900: #0b1c3d;
-    --n-850: #102a54;
-    --n-800: #1a3a6e;
-    --n-600: #475569;
-    --n-500: #64748b;
-    --n-400: #94a3b8;
-    --n-300: #cbd5e1;
-    --n-200: #e2e8f0;
-    --n-100: #f8fafd;
+  :root {
+    /* Intentional THOZHIL Product Design System */
+    --paper: #ffffff;
+    --canvas: #f5f7fa;
+    --cobalt: #0062d1;
+    --cobalt-hover: #004ea8;
+    --sky-wash: #eaf2fe;
+    --ink: #111827;
+    --slate: #4b5563;
+    --hairline: #e5e7eb;
+
+    --thozhil-brand: var(--cobalt);
+    --thozhil-brand-hover: var(--cobalt-hover);
+    --thozhil-brand-strong: #003d85;
+    --thozhil-brand-soft: var(--sky-wash);
+    --thozhil-blue-accent: var(--cobalt);
+    --thozhil-blue-light: #d6e6fd;
+    --thozhil-amber-accent: #b45309;
+
+    --thozhil-ink: var(--ink);
+    --thozhil-text: var(--slate);
+    --thozhil-muted: #6b7280;
+    --thozhil-background: var(--paper);
+    --thozhil-surface: var(--paper);
+    --thozhil-surface-subtle: var(--canvas);
+    --thozhil-border: var(--hairline);
+    --thozhil-border-subtle: #f3f4f6;
+    --thozhil-focus: rgba(0, 98, 209, 0.22);
+    --radius-card: 16px;
+    --radius-control: 999px;
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
+
+    /* Neutral Scale */
+    --black: var(--ink);
+    --white: var(--paper);
+    --n-950: #111827;
+    --n-900: #1f2937;
+    --n-850: #374151;
+    --n-800: #4b5563;
+    --n-600: #4b5563;
+    --n-500: #6b7280;
+    --n-400: #9ca3af;
+    --n-300: #d1d5db;
+    --n-200: #e5e7eb;
+    --n-100: #f5f7fa;
 
     /* Theme Context Tokens */
-    --fg: var(--thozhil-ink);
-    --bg: var(--thozhil-background);
-    --muted: var(--thozhil-muted);
-    --line: rgba(0, 82, 204, 0.08); /* Subtle blue-tint hairline divider */
-    --card-bg: var(--white);
-    --card-border: #e2e8f0;
+    --fg: var(--ink);
+    --bg: var(--paper);
+    --muted: var(--slate);
+    --line: var(--hairline);
+    --card-bg: var(--paper);
+    --card-border: var(--hairline);
 
     /* Typography & Hierarchy */
-    --font: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     --font-serif: 'Instrument Serif', Georgia, serif;
     --font-mono: 'JetBrains Mono', Menlo, Consolas, monospace;
 
@@ -64,31 +84,17 @@
 
     /* Spacing Scale */
     --gutter: clamp(20px, 4vw, 72px);
-    --max: 1600px;
-    --section: clamp(4.5rem, 7vw, 7.5rem);
+    --max: 1360px;
+    --section: clamp(4rem, 6vw, 6.5rem);
     --section-sm: clamp(2.5rem, 4.5vw, 4rem);
-    --nav-h: 88px;
+    --nav-h: 72px;
 
     /* Motion & Transitions */
     --ease: cubic-bezier(.22, 1, .36, 1);
     --ease-in-out: cubic-bezier(.76, 0, .24, 1);
-    --t-fast: .25s;
-    --t: .32s;
-    --t-slow: .9s;
-
-    /* Backward Compatible Platform Tokens */
-    --thozhil-brand: #000000;
-    --thozhil-brand-hover: #1f1f1f;
-    --thozhil-brand-strong: #0a0a0a;
-    --thozhil-brand-soft: #f5f5f5;
-    --thozhil-ink: #000000;
-    --thozhil-text: #333333;
-    --thozhil-muted: #666666;
-    --thozhil-background: #ffffff;
-    --thozhil-surface: #ffffff;
-    --thozhil-border: #eaeaea;
-    --thozhil-border-subtle: #f5f5f5;
-    --thozhil-focus: rgba(0, 0, 0, 0.25);
+    --t-fast: .18s;
+    --t: .2s;
+    --t-slow: .7s;
 
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
@@ -109,12 +115,12 @@
     --space-8: 2rem;
     --space-12: 3rem;
 
-    --radius-control: 0.625rem;
-    --radius-card: 0.875rem;
-    --radius-panel: 1.125rem;
+    --radius-control: 9999px;
+    --radius-card: 1rem;
+    --radius-panel: 1.25rem;
     --radius-pill: 9999px;
-    --shadow-card: 0 2px 8px rgb(15 23 42 / 5%);
-    --shadow-card-hover: 0 12px 28px rgb(15 23 42 / 9%);
+    --shadow-card: 0 4px 20px -2px rgb(15 23 42 / 5%);
+    --shadow-card-hover: 0 12px 28px -4px rgb(0 115 230 / 12%);
     --breakpoint-mobile: 640px;
     --breakpoint-tablet: 768px;
     --breakpoint-desktop: 1024px;
@@ -136,24 +142,37 @@
   }
 
   html {
-    /* Manrope is the canonical sans-serif — set in tailwind.config.js too */
-    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* scroll-behavior: smooth is intentionally OMITTED — Lenis owns smoothing */
-    background-color: var(--thozhil-background);
-    color: var(--thozhil-ink);
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #0f172a;
   }
 
   body {
-    @apply font-sans antialiased overflow-x-hidden m-0 p-0 text-sm leading-relaxed;
+    @apply font-sans antialiased m-0 p-0 text-sm leading-relaxed;
+    overflow-x: clip;
     background-color: var(--thozhil-background);
     color: var(--thozhil-ink);
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight;
+    font-family: var(--font);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
     color: var(--thozhil-ink);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
   }
 
   :focus-visible {
@@ -319,11 +338,11 @@ html.lenis body {
 
 .theme-dark {
   --fg: #ffffff;
-  --bg: #071324; /* Deep midnight navy */
-  --muted: #94a3b8;
-  --line: rgba(255, 255, 255, 0.1);
-  --card-bg: #0b1c3d;
-  --card-border: #162f5a;
+  --bg: #0e2440; /* Deep Unstop institutional navy */
+  --muted: #9fb4cc;
+  --line: rgba(255, 255, 255, 0.12);
+  --card-bg: #143054;
+  --card-border: #204575;
   background-color: var(--bg);
   color: var(--fg);
 }
@@ -392,29 +411,28 @@ html.lenis body {
    VLT Signature Button with Curtain Fill Hover Effect
    ======================================================== */
 .vlt-btn {
-  --btn-fg: var(--thozhil-brand);
-  --btn-bg: transparent;
-  --btn-border: #cbd5e1;
+  --btn-fg: #0073e6;
+  --btn-bg: #ffffff;
+  --btn-border: #e2e8f0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  min-height: 50px;
-  padding: 0 1.5rem;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 1.25rem;
   font-family: var(--font);
   font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--btn-fg);
   background-color: var(--btn-bg);
   border: 1px solid var(--btn-border);
-  border-radius: 6px;
+  border-radius: 9999px;
   position: relative;
   overflow: hidden;
   isolation: isolate;
   white-space: nowrap;
-  transition: color var(--t) var(--ease), border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
+  transition: all 200ms ease;
   cursor: pointer;
 }
 
@@ -603,6 +621,42 @@ html.lenis body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--n-500);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes thozhil-partner-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.thozhil-marquee-wrapper {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.thozhil-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: thozhil-partner-marquee 26s linear infinite;
+}
+
+.thozhil-marquee-wrapper:hover .thozhil-marquee-track,
+.thozhil-marquee-wrapper:focus-within .thozhil-marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -21,7 +21,6 @@ import {
   LogOut,
   User,
   AlertTriangle,
-  Sparkles,
   Code2,
   FileCheck2,
   Layers
@@ -106,10 +105,10 @@ export const DashboardLayout = ({ children }) => {
       items: [
         { name: 'Command Center', path: '/recruiter', icon: LayoutGrid },
         { name: 'Seek Thozhil - Job Seeking Platform', path: '/job-portal', icon: Briefcase },
-        { name: 'AI Resume Screener', path: '/recruiter/resume-screener', icon: FileCheck2 },
-        { name: 'AI Video Interviewer', path: '/recruiter/interviews', icon: Video },
-        { name: 'AI Coding Interviewer', path: '/recruiter/coding-assessments', icon: Code2 },
-        { name: 'AI Project Analyser', path: '/recruiter/intern-logs', icon: FileText },
+        { name: 'Resume Screener', path: '/recruiter/resume-screener', icon: FileCheck2 },
+        { name: 'Video Interviewer', path: '/recruiter/interviews', icon: Video },
+        { name: 'Coding Interviewer', path: '/recruiter/coding-assessments', icon: Code2 },
+        { name: 'Project Analyser', path: '/recruiter/intern-logs', icon: FileText },
       ]
     },
     {
@@ -155,7 +154,8 @@ export const DashboardLayout = ({ children }) => {
 
       {/* Desktop Enterprise Sidebar */}
       <aside
-        className={`hidden md:flex flex-col border-r border-slate-800/80 bg-[#0B1120] text-slate-200 transition-all duration-200 select-none z-20 relative shrink-0 ${
+        data-lenis-prevent
+        className={`hidden md:flex flex-col h-full min-h-0 border-r border-slate-800/80 bg-[#0B1120] text-slate-200 transition-[width] duration-200 select-none z-20 relative shrink-0 ${
           sidebarCollapsed ? 'w-16' : 'w-60'
         }`}
       >
@@ -309,7 +309,7 @@ export const DashboardLayout = ({ children }) => {
       </aside>
 
       {/* Main Wrapper */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+      <div data-lenis-prevent className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden relative">
         {/* Top Navigation Bar */}
         <header className="h-14 bg-white border-b border-slate-200 px-4 md:px-6 flex items-center justify-between shrink-0 select-none z-10">
           {/* Mobile menu trigger + Brand */}
@@ -457,8 +457,12 @@ export const DashboardLayout = ({ children }) => {
         )}
 
         {/* Workspace Canvas Container */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 bg-[#F8FAFC] focus:outline-none relative">
-          <div className="max-w-7xl mx-auto w-full relative z-0">
+        <main
+          data-lenis-prevent
+          className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-4 md:p-6 lg:p-8 bg-[#F8FAFC] focus:outline-none relative"
+          style={{ touchAction: 'pan-y' }}
+        >
+          <div className="max-w-7xl mx-auto w-full min-w-0 relative z-0">
             {children}
           </div>
         </main>

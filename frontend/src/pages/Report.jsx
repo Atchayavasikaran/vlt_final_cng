@@ -23,7 +23,6 @@ import {
   Monitor,
   UserCheck,
   Clock,
-  Sparkles,
   Laptop,
   Terminal,
   Cpu,

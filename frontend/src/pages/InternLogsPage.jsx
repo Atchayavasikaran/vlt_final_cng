@@ -87,10 +87,10 @@ module.exports = router;`
 
       const data = await res.json();
       setReviewResult(data);
-      showToast('AI Code Review generated successfully!', 'success');
+      showToast('Code Review generated successfully!', 'success');
     } catch (err) {
       console.error('Review failed:', err);
-      showToast(err.message || 'Error communicating with AI Project Analyser review engine', 'danger');
+      showToast(err.message || 'Error communicating with Project Analyser review engine', 'danger');
     } finally {
       setIsReviewing(false);
     }
@@ -109,14 +109,14 @@ module.exports = router;`
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-y-auto bg-slate-50 text-slate-800 p-6 md:p-8">
+    <div className="flex-1 flex flex-col min-w-0 w-full text-slate-800 touch-pan-y">
       {/* Header */}
-      <div className="pb-6 border-b border-slate-200">
+      <div className="pb-6 border-b border-slate-200 min-w-0">
         <div className="flex items-center space-x-2 text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">
           <span>Module 03 · Enterprise Evaluation</span>
         </div>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
-          AI Project Analyser
+        <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
+          Project Analyser
         </h1>
         <p className="text-sm text-slate-500 mt-0.5">
           Automated sprint deliverable and code diff evaluation with multi-model architectural risk audits.
@@ -141,7 +141,7 @@ module.exports = router;`
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex-1 flex flex-col">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Code Submission File
               </label>
@@ -149,7 +149,7 @@ module.exports = router;`
                 type="text"
                 value={fileName}
                 onChange={(e) => setFileName(e.target.value)}
-                className="px-2 py-1 text-xs border border-slate-200 rounded font-mono w-44"
+                className="px-2 py-1 text-xs border border-slate-200 rounded font-mono w-full sm:w-44 min-w-0"
                 placeholder="filename.js"
               />
             </div>
@@ -160,7 +160,7 @@ module.exports = router;`
               placeholder="Paste code or implementation here..."
             />
 
-            <div className="pt-4 flex items-center justify-between">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-slate-400">
                 Processed via FastAPI Multi-Provider LLM Engine
               </span>

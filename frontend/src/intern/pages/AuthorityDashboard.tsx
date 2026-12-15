@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cpu, Send, CheckCircle, FileText, BarChart3, Users, Plus, AlertCircle, History, Sparkles, BookOpen, Eye, Calendar, LayoutGrid, Trash2, UserPlus } from 'lucide-react';
+import { Cpu, Send, CheckCircle, FileText, BarChart3, Users, Plus, AlertCircle, History, BookOpen, Eye, Calendar, LayoutGrid, Trash2, UserPlus } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { useApp } from '../context/InternContext';
 import type { WorkLog, TeamMember } from '../context/InternContext';
@@ -316,8 +316,8 @@ export const AuthorityDashboard: React.FC = () => {
       {/* Greetings Banner */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-textPrimary-light dark:text-textPrimary-dark">
-            AI Project Analyser
+          <h1 className="text-3xl font-semibold tracking-tight text-textPrimary-light dark:text-textPrimary-dark">
+            Project Analyser
           </h1>
           <p className="text-sm text-textSecondary-light dark:text-textSecondary-dark mt-1">
             Jira Board overview for <span className="font-bold text-textPrimary-light dark:text-textPrimary-dark">{activeProject.name}</span> ({activeProject.code})

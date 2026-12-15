@@ -46,21 +46,23 @@ export const InterviewList = () => {
   });
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col min-w-0 w-full text-left font-sans text-slate-900 touch-pan-y">
       {/* Header Panel */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Assessments & Positions</h1>
           <p className="text-xs text-slate-500 mt-0.5">Configure live and recorded evaluation pipelines for technical hiring roles.</p>
         </div>
-        <Button
-          onClick={() => navigate('/recruiter/interviews/new')}
-          variant="primary"
-          size="sm"
-          icon={Plus}
-        >
-          Create Assessment
-        </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            onClick={() => navigate('/recruiter/interviews/new')}
+            variant="primary"
+            size="sm"
+            icon={Plus}
+          >
+            Create Assessment
+          </Button>
+        </div>
       </div>
 
       {/* Filter & Search Bar */}
@@ -166,13 +168,13 @@ export const InterviewList = () => {
                   </div>
                 </div>
 
-                <div className="px-5 py-3.5 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+                <div className="px-5 py-3.5 bg-slate-50/50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex items-center space-x-1.5 text-xs text-slate-500 font-medium">
                     <Users className="w-3.5 h-3.5 text-blue-500" />
                     <span>{assignedCount} {assignedCount === 1 ? 'candidate' : 'candidates'}</span>
                   </div>
 
-                  <div className="flex items-center space-x-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => setEditingInterview(int)}
                       className="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-white transition-colors"

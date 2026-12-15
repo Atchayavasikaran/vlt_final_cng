@@ -1,47 +1,61 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { 
-  Search, 
-  MapPin, 
-  Briefcase, 
-  Building2, 
-  ArrowRight, 
-  GraduationCap, 
-  CheckCircle2, 
-  ShieldCheck, 
-  ChevronRight,
-  TrendingUp
-} from 'lucide-react';
-import { VltNavbar, VltFooter } from '../components/vlt';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
-  Reveal,
-  SplitText,
-  Parallax,
+  Button as FluentButton,
+  Menu,
+  MenuTrigger,
+  MenuPopover,
+  MenuList,
+  MenuItem,
+} from '@fluentui/react-components';
+import {
+  SearchRegular,
+  LocationRegular,
+  BriefcaseRegular,
+  ChevronRightRegular,
+  ChevronLeftRegular,
+  ChevronDownRegular,
+  AddRegular,
+  NavigationRegular,
+  DismissRegular,
+  ShieldCheckmarkFilled,
+  LockClosedRegular,
+  ArrowRightRegular,
+  CopyRegular,
+  CheckmarkRegular,
+} from '@fluentui/react-icons';
+import BrandLogo from '../components/BrandLogo';
+import { VltFooter } from '../components/vlt';
+import { EmployerMark, RuntimeMark } from '../components/ui/BrandMarks';
+import {
+  Graduates3DIcon,
+  Recruiters3DIcon,
+  Authority3DIcon,
+  TrustBadge3D,
+} from '../components/ui/Icons3D';
+import { FeaturedOpportunityCard } from '../components/landing/FeaturedOpportunityCard';
+import { RecruitmentPipelineIllustration } from '../components/landing/RecruitmentPipelineIllustration';
+import { SandboxIsolationDiagram } from '../components/landing/SandboxIsolationDiagram';
+import {
+  JobPortalIllust,
+  ResumeScreenerIllust,
+  ProjectAnalyserIllust,
+  VideoInterviewIllust,
+  CodingSandboxIllust,
+  AuthorityHubIllust,
+} from '../components/ui/CategoryIllustrations';
+import {
   HorizontalModuleTrack,
-  VelocitySkew,
-  ReactiveMarquee,
   ScrollProgressBar,
   StatCounter,
-  CustomCursor,
 } from '../components/motion';
 
-const MARQUEE_TECH = [
-  'DOCKER SANDBOX ISOLATION',
-  'SARVAM AI MULTILINGUAL SPEECH',
-  'TF-IDF & GEMINI MULTI-FACTOR RESUME NLP',
-  'PYTHON 3.12 / GCC 13 / TEMURIN 17',
-  'AIR-GAPPED NETWORK EXECUTION',
-  'REAL-TIME WEBSOCKET PROCTORING',
-  'SOVEREIGN DELIBERATION LEDGER',
-  'ZERO-TRUST MONACO IDE',
-  'AST STATIC CODE AUDITING',
-];
-
-// Featured verified corporate opportunities (Naukri orchestrator + authentic tech roles)
 const FEATURED_JOBS = [
   {
     id: 'zoho-fs-01',
     company: 'Zoho Corporation',
+    headerTint: 'bg-[#EFF6FF] border-blue-100',
     role: 'Senior Full Stack Engineer',
     location: 'Chennai, India',
     type: 'Full-Time',
@@ -49,23 +63,25 @@ const FEATURED_JOBS = [
     salary: '₹18 - 28 LPA',
     department: 'Core SaaS Products',
     tags: ['React', 'Node.js', 'PostgreSQL', 'System Design'],
-    evaluationModel: 'Code Sandbox + Technical Interview'
+    evaluationModel: 'Code Sandbox + Technical Interview',
   },
   {
     id: 'freshworks-ai-02',
     company: 'Freshworks',
+    headerTint: 'bg-[#ECFDF5] border-emerald-100',
     role: 'AI / ML Platform Engineer',
     location: 'Chennai / Bengaluru (Hybrid)',
     type: 'Full-Time',
     experience: '2 - 5 Years',
     salary: '₹22 - 35 LPA',
-    department: 'Freddy AI Intelligence',
-    tags: ['Python', 'PyTorch', 'Gemini APIs', 'FastAPI'],
-    evaluationModel: 'Resume NLP Match + Voice Interview'
+    department: 'Cloud & SaaS Platform',
+    tags: ['Python', 'PyTorch', 'FastAPI', 'APIs'],
+    evaluationModel: 'Resume Screening + Voice Interview',
   },
   {
     id: 'juspay-sys-03',
     company: 'Juspay',
+    headerTint: 'bg-[#EFF6FF] border-blue-100',
     role: 'High-Throughput Systems Architect',
     location: 'Bengaluru, India',
     type: 'Full-Time',
@@ -73,11 +89,12 @@ const FEATURED_JOBS = [
     salary: '₹28 - 45 LPA',
     department: 'Payment Gateway Infrastructure',
     tags: ['Rust', 'Go', 'Distributed Systems', 'Linux'],
-    evaluationModel: 'Hardened Docker Sandbox (C++ / Go)'
+    evaluationModel: 'Hardened Docker Sandbox (C++ / Go)',
   },
   {
     id: 'swiggy-fe-04',
     company: 'Swiggy',
+    headerTint: 'bg-[#FFF7ED] border-orange-100',
     role: 'Frontend Infrastructure Specialist',
     location: 'Bengaluru / Remote',
     type: 'Full-Time',
@@ -85,11 +102,12 @@ const FEATURED_JOBS = [
     salary: '₹20 - 32 LPA',
     department: 'Consumer Apps Platform',
     tags: ['Next.js', 'TypeScript', 'Performance', 'WebGL'],
-    evaluationModel: 'Practical Code Review Challenge'
+    evaluationModel: 'Practical Code Review Challenge',
   },
   {
     id: 'razorpay-sec-05',
     company: 'Razorpay',
+    headerTint: 'bg-[#EFF6FF] border-blue-100',
     role: 'Cloud Security & Sandbox Engineer',
     location: 'Bengaluru, India',
     type: 'Full-Time',
@@ -97,11 +115,12 @@ const FEATURED_JOBS = [
     salary: '₹25 - 38 LPA',
     department: 'Infrastructure Security',
     tags: ['Docker', 'Kubernetes', 'SIGKILL Quotas', 'AWS'],
-    evaluationModel: 'Automated Container Security Audit'
+    evaluationModel: 'Automated Container Security Audit',
   },
   {
     id: 'cred-data-06',
     company: 'Cred',
+    headerTint: 'bg-[#F8FAFC] border-slate-200',
     role: 'Data Platform & Streaming Engineer',
     location: 'Bengaluru, India',
     type: 'Full-Time',
@@ -109,15 +128,134 @@ const FEATURED_JOBS = [
     salary: '₹24 - 36 LPA',
     department: 'Financial Intelligence Services',
     tags: ['Kafka', 'Spark', 'PostgreSQL', 'Airflow'],
-    evaluationModel: 'Sprint Log Review & Deliberation'
-  }
+    evaluationModel: 'Sprint Log Review & Deliberation',
+  },
+];
+
+const CATEGORY_TILES = [
+  { title: 'Seek Thozhil', subtitle: 'Direct roles', Illust: JobPortalIllust, to: '/job-portal' },
+  { title: 'Resume Screener', subtitle: 'Qualification parser', Illust: ResumeScreenerIllust, to: '/candidate/resume-check' },
+  { title: 'Project Analyser', subtitle: 'Sprint audit', Illust: ProjectAnalyserIllust, to: '/intern' },
+  { title: 'Video Interview', subtitle: 'Voice rounds', Illust: VideoInterviewIllust, to: '/candidate' },
+  { title: 'Coding Sandbox', subtitle: 'Isolated IDE', Illust: CodingSandboxIllust, to: '/candidate/coding-workspace' },
+  { title: 'Authority Hub', subtitle: 'Audit sign-off', Illust: AuthorityHubIllust, to: '/authority' },
+];
+
+const DOCKER_RUNTIMES = [
+  {
+    lang: 'Python 3.12',
+    tag: 'python:3.12-slim',
+    compile: 'Direct execution',
+    exec: 'python3 solution.py',
+    cli: 'docker run --rm --network=none --memory=256m --cpus=1.0 --cap-drop=ALL python:3.12-slim python3 solution.py',
+  },
+  {
+    lang: 'Node.js 20',
+    tag: 'node:20-slim',
+    compile: 'V8 JIT compilation',
+    exec: 'node solution.js',
+    cli: 'docker run --rm --network=none --memory=256m --cpus=1.0 --cap-drop=ALL node:20-slim node solution.js',
+  },
+  {
+    lang: 'C++ 17',
+    tag: 'gcc:13',
+    compile: 'g++ -O2 -std=c++17 -o solution',
+    exec: './solution',
+    cli: 'docker run --rm --network=none --memory=256m --cpus=1.0 --cap-drop=ALL gcc:13 ./solution',
+  },
+  {
+    lang: 'Java 17',
+    tag: 'eclipse-temurin:17-jdk-alpine',
+    compile: 'javac Solution.java',
+    exec: 'java Solution',
+    cli: 'docker run --rm --network=none --memory=256m --cpus=1.0 --cap-drop=ALL eclipse-temurin:17-jdk-alpine java Solution',
+  },
+];
+
+const TRENDING_TAGS = [
+  'Remote Roles',
+  'Full Stack Developer',
+  'Python & Backend',
+  'DevOps & Cloud',
+  'SDE-2',
+  'Fresher Opportunities',
+];
+
+const TRUST_COMMITMENTS = [
+  { label: '5,000+ Verified Openings', kind: 'openings' },
+  { label: '350+ Enterprise Employers', kind: 'employers' },
+  { label: 'Zero Resume Spammers', kind: 'shield' },
+  { label: 'Direct Fast-Track Hiring', kind: 'fast' },
 ];
 
 export default function UnifiedLandingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const jobsScrollerRef = useRef(null);
+  const dragStateRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
+  const dragCleanupRef = useRef(null);
+
+  useEffect(() => () => dragCleanupRef.current?.(), []);
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeRuntimeIdx, setActiveRuntimeIdx] = useState(0);
+  const [copiedCli, setCopiedCli] = useState(false);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedExperience, setSelectedExperience] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('');
+  const [savedJobs, setSavedJobs] = useState({});
+  const [isDraggingCards, setIsDraggingCards] = useState(false);
+
+  const handleCopyCli = async () => {
+    const cliText = DOCKER_RUNTIMES[activeRuntimeIdx].cli;
+    try {
+      let copied = false;
+      if (navigator?.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(cliText);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const el = document.createElement('textarea');
+        el.value = cliText;
+        el.setAttribute('readonly', '');
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+      }
+      setCopiedCli(true);
+      setTimeout(() => setCopiedCli(false), 1800);
+    } catch {
+      setCopiedCli(false);
+    }
+  };
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+      }
+    }
+  }, [location.hash]);
+
+  const handleSectionAnchor = (e, sectionId) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', `/#${sectionId}`);
+    }
+  };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -132,86 +270,319 @@ export default function UnifiedLandingPage() {
     navigate(`/job-portal?q=${encodeURIComponent(tag)}`);
   };
 
+  const toggleSaveJob = (e, jobId) => {
+    e.stopPropagation();
+    setSavedJobs((prev) => ({ ...prev, [jobId]: !prev[jobId] }));
+  };
+
+  const scrollJobs = (dir) => {
+    if (!jobsScrollerRef.current) return;
+    jobsScrollerRef.current.scrollBy({
+      left: dir === 'left' ? -360 : 360,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleScrollerMouseDown = (e) => {
+    const scroller = jobsScrollerRef.current;
+    if (e.button !== 0 || !scroller) return;
+    if (e.target.closest('button, input, select, textarea')) return;
+    e.preventDefault();
+
+    const startX = e.clientX;
+    const startScrollLeft = scroller.scrollLeft;
+    dragStateRef.current = {
+      active: true,
+      startX,
+      scrollLeft: startScrollLeft,
+      moved: false,
+    };
+    scroller.style.scrollBehavior = 'auto';
+    setIsDraggingCards(true);
+
+    const onMove = (ev) => {
+      if (!dragStateRef.current.active || !jobsScrollerRef.current) return;
+      const walk = ev.clientX - dragStateRef.current.startX;
+      if (Math.abs(walk) > 6) {
+        dragStateRef.current.moved = true;
+      }
+      jobsScrollerRef.current.scrollLeft = dragStateRef.current.scrollLeft - walk;
+    };
+
+    dragCleanupRef.current?.();
+    const cleanupListeners = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      dragCleanupRef.current = null;
+    };
+
+    const onUp = () => {
+      dragStateRef.current.active = false;
+      if (jobsScrollerRef.current) {
+        jobsScrollerRef.current.style.scrollBehavior = '';
+      }
+      setIsDraggingCards(false);
+      cleanupListeners();
+      setTimeout(() => {
+        dragStateRef.current.moved = false;
+      }, 0);
+    };
+
+    dragCleanupRef.current = cleanupListeners;
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
+  const handleScrollerClickCapture = (e) => {
+    if (dragStateRef.current.moved) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white relative overflow-x-clip">
-      {/* Skip to main content accessibility link */}
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:text-sm focus:font-bold focus:uppercase focus:tracking-wider focus:rounded"
-      >
-        Skip to content
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-white text-[#111827] font-sans selection:bg-[#0062D1] selection:text-white flex flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#0062D1] focus:text-white focus:text-sm focus:font-semibold focus:rounded-full"
+        >
+          Skip to content
+        </a>
 
-      {/* Scroll Progress Bar at Viewport Top */}
-      <ScrollProgressBar />
+        <ScrollProgressBar />
 
-      {/* Desktop Magnetic Custom Cursor */}
-      <CustomCursor />
+        {/* Amplitude 01-Style Top Navigation Bar */}
+        <header className="sticky top-0 z-40 h-[68px] bg-white/95 backdrop-blur-sm border-b border-[#E2E4E9]">
+          <div className="max-w-[1320px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-6 min-w-0">
+              <Link to="/" className="flex items-center gap-2 shrink-0">
+                <BrandLogo imageClassName="h-7 sm:h-8 w-auto max-w-[155px]" />
+              </Link>
 
-      {/* Dynamic Auto-Hiding Navbar */}
-      <VltNavbar isDark={false} />
+              <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 text-[13px] font-medium text-[#4B5563]">
+                <Link
+                  to="/job-portal"
+                  className="px-3 py-1.5 rounded-lg hover:bg-[#F7F8FA] hover:text-[#111827] transition-colors"
+                >
+                  Seek Thozhil
+                </Link>
+                <a
+                  href="/#modules"
+                  onClick={(e) => handleSectionAnchor(e, 'modules')}
+                  className="px-3 py-1.5 rounded-lg hover:bg-[#F7F8FA] hover:text-[#111827] transition-colors"
+                >
+                  Modules
+                </a>
+                <a
+                  href="/#sandbox"
+                  onClick={(e) => handleSectionAnchor(e, 'sandbox')}
+                  className="px-3 py-1.5 rounded-lg hover:bg-[#F7F8FA] hover:text-[#111827] transition-colors"
+                >
+                  Coding Sandbox
+                </a>
 
-      <main id="main" tabIndex="-1" className="outline-none">
-        
-        {/* ========================================================
-            HERO SECTION: Naukri Career Orchestrator + Hyring Presentation
-            ======================================================== */}
-        <section className="relative min-h-[92svh] flex flex-col justify-between pt-[calc(var(--nav-h,88px)+clamp(1.5rem,3.5vh,3rem))] pb-14 px-6 md:px-12 max-w-[1600px] mx-auto">
-          
-          {/* Top Platform Identification Badge */}
-          <Reveal delay={0.05} className="w-full flex items-center justify-between pb-4 border-b border-slate-200 text-xs font-mono uppercase tracking-wider text-slate-500">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-              <span className="font-semibold text-slate-700">THOZHIL HIRING ECOSYSTEM</span>
-              <span className="hidden sm:inline text-slate-400">·</span>
-              <span className="hidden sm:inline">AUTONOMOUS EVALUATION & DIRECT TALENT MATCHING</span>
+                <Menu positioning="below-start">
+                  <MenuTrigger disableButtonEnhancement>
+                    <button
+                      type="button"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-[#F7F8FA] hover:text-[#111827] transition-colors cursor-pointer"
+                    >
+                      <span>Candidate hub</span>
+                      <ChevronDownRegular aria-hidden="true" className="w-3.5 h-3.5 text-[#6B7280]" />
+                    </button>
+                  </MenuTrigger>
+                  <MenuPopover>
+                    <MenuList>
+                      <MenuItem onClick={() => navigate('/candidate/practice')}>
+                        Interview Practice Room
+                      </MenuItem>
+                      <MenuItem onClick={() => navigate('/candidate/coding-workspace')}>
+                        Monaco Code Workspace
+                      </MenuItem>
+                      <MenuItem onClick={() => navigate('/intern')}>
+                        Intern Sprint Logs
+                      </MenuItem>
+                    </MenuList>
+                  </MenuPopover>
+                </Menu>
+
+                <Menu positioning="below-start">
+                  <MenuTrigger disableButtonEnhancement>
+                    <button
+                      type="button"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-[#F7F8FA] hover:text-[#111827] transition-colors cursor-pointer"
+                    >
+                      <span>Recruiter &amp; admin</span>
+                      <ChevronDownRegular aria-hidden="true" className="w-3.5 h-3.5 text-[#6B7280]" />
+                    </button>
+                  </MenuTrigger>
+                  <MenuPopover>
+                    <MenuList>
+                      <MenuItem onClick={() => navigate('/recruiter')}>
+                        Recruiter Command Center
+                      </MenuItem>
+                      <MenuItem onClick={() => navigate('/recruiter/candidates')}>
+                        Applicant Pipeline
+                      </MenuItem>
+                      <MenuItem onClick={() => navigate('/authority')}>
+                        Authority Governance
+                      </MenuItem>
+                    </MenuList>
+                  </MenuPopover>
+                </Menu>
+              </nav>
             </div>
-            <div className="hidden md:flex items-center gap-4 text-slate-400">
-              <span>CHENNAI · BENGALURU · HYDERABAD</span>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                to="/login"
+                state={{ defaultTab: 'admin' }}
+                className="hidden sm:inline-flex items-center px-4 py-2 rounded-full border border-[#0062D1] text-[#0062D1] hover:bg-[#EAF2FE] text-[13px] font-semibold transition-colors"
+              >
+                Employer Portal
+              </Link>
+              <Link
+                to="/login"
+                state={{ defaultTab: 'candidate' }}
+                className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-[#0062D1] hover:bg-[#004EA8] text-white text-[13px] font-semibold transition-colors"
+              >
+                Candidate Sign In
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+                className="lg:hidden p-2 rounded-full border border-[#E2E4E9] text-[#4B5563] hover:bg-[#F7F8FA] transition-colors cursor-pointer"
+              >
+                {mobileMenuOpen ? <DismissRegular className="w-5 h-5" /> : <NavigationRegular className="w-5 h-5" />}
+              </button>
             </div>
-          </Reveal>
+          </div>
 
-          {/* Central Headline with VLT Parallax Drift */}
-          <div className="my-auto py-8 lg:py-12">
+          {/* Mobile Drawer Menu */}
+          {mobileMenuOpen ? (
+            <div className="lg:hidden bg-white border-b border-[#E2E4E9] px-4 py-4 space-y-2 shadow-lg">
+              <Link to="/job-portal" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg text-sm font-medium text-[#111827] hover:bg-[#F7F8FA]">
+                Seek Thozhil
+              </Link>
+              <a href="/#modules" onClick={(e) => handleSectionAnchor(e, 'modules')} className="block px-3 py-2 rounded-lg text-sm font-medium text-[#111827] hover:bg-[#F7F8FA]">
+                Modules
+              </a>
+              <a href="/#sandbox" onClick={(e) => handleSectionAnchor(e, 'sandbox')} className="block px-3 py-2 rounded-lg text-sm font-medium text-[#111827] hover:bg-[#F7F8FA]">
+                Coding Sandbox
+              </a>
+              <Link to="/candidate/practice" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg text-sm font-medium text-[#4B5563] hover:bg-[#F7F8FA]">
+                Interview Practice Room
+              </Link>
+              <Link to="/recruiter" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg text-sm font-medium text-[#4B5563] hover:bg-[#F7F8FA]">
+                Recruiter Command Center
+              </Link>
+              <div className="pt-2 flex gap-2">
+                <Link to="/login" state={{ defaultTab: 'admin' }} className="flex-1 text-center px-3 py-2 rounded-full border border-[#0062D1] text-[#0062D1] text-xs font-semibold">
+                  Employer Portal
+                </Link>
+                <Link to="/login" state={{ defaultTab: 'candidate' }} className="flex-1 text-center px-3 py-2 rounded-full bg-[#0062D1] text-white text-xs font-semibold">
+                  Candidate Sign In
+                </Link>
+              </div>
+            </div>
+          ) : null}
+        </header>
 
-            <Parallax speed={1.08}>
-              <h1 className="text-[clamp(2.5rem,6.2vw,5.75rem)] font-extrabold tracking-[-0.035em] leading-[1.05] text-slate-900 max-w-5xl">
-                Find Careers That Value Your Actual Skills.
-                <span className="block text-blue-600 font-normal italic font-serif tracking-tight mt-1">
-                  Evaluated Honestly. Hired Directly.
-                </span>
-              </h1>
-            </Parallax>
+        <main id="main" tabIndex="-1" className="flex-1 focus-visible:outline-none">
+          {/* 1. AMPLITUDE 01-STYLE CENTERED HERO WITH ARCHITECTURAL GEOMETRY FLANKS */}
+          <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F7FAFF] to-[#FFFFFF] pt-12 pb-12 sm:pt-16 sm:pb-14 border-b border-[#E2E4E9]">
+            {/* Left Geometric Architectural Shapes (Amplitude 01 visual signature) */}
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute -left-8 top-6 w-56 h-72 select-none opacity-85"
+              viewBox="0 0 220 280"
+              fill="none"
+            >
+              <circle cx="32" cy="70" r="34" fill="#99F6E4" />
+              <rect x="0" y="96" width="96" height="44" fill="#FCE7F3" />
+              <rect x="0" y="140" width="44" height="44" fill="#BFDBFE" />
+              <path d="M168 96 A58 58 0 1 0 110 154 L110 96 Z" fill="#BAE6FD" />
+              <path d="M110 38 A58 58 0 0 1 168 96 L110 96 Z" fill="#F0F9FF" />
+            </svg>
 
-            <p className="mt-6 text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed">
-              India's premier AI-native recruitment ecosystem connecting ambitious job seekers with verified enterprise opportunities through air-gapped technical evaluations and conversational interview intelligence.
-            </p>
+            {/* Right Geometric Architectural Shapes (Amplitude 01 visual signature) */}
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute -right-8 top-6 w-56 h-72 select-none opacity-85"
+              viewBox="0 0 220 280"
+              fill="none"
+            >
+              <path d="M20 132 L110 42 L110 132 Z" fill="#FCE7F3" />
+              <rect x="110" y="42" width="52" height="44" fill="#FFFFFF" stroke="#E2E4E9" />
+              <rect x="162" y="42" width="58" height="44" fill="#99F6E4" />
+              <circle cx="164" cy="148" r="56" fill="#BAE6FD" />
+            </svg>
 
-            {/* ========================================================
-                NAUKRI-STYLE UNIVERSAL JOB SEARCH BAR
-                ======================================================== */}
-            <div className="mt-8 max-w-4xl bg-white border-2 border-blue-600/20 hover:border-blue-600 rounded-2xl shadow-xl shadow-blue-900/5 p-3 sm:p-4 transition-all duration-300">
-              <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                
-                {/* Search Keywords */}
-                <div className="md:col-span-5 relative flex items-center">
-                  <Search className="w-5 h-5 text-blue-600 absolute left-3.5" />
+            <div className="relative z-10 max-w-[1060px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-5"
+              >
+                <h1 className="text-[36px] sm:text-[50px] lg:text-[56px] font-semibold tracking-[-0.03em] leading-[1.09] text-[#0F172A] max-w-[20ch] mx-auto">
+                  Find careers that value your actual skills.{' '}
+                  <span className="font-serif italic font-normal text-[#0062D1] text-[1.08em] tracking-[-0.015em]">
+                    Evaluated honestly, hired directly.
+                  </span>
+                </h1>
+
+                <p className="text-[15px] sm:text-[17px] text-[#475569] leading-[1.68] max-w-[54ch] mx-auto font-normal">
+                  Connect verified engineering talent with active hiring teams through air-gapped technical evaluations and structured video interviews.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <Link
+                    to="/job-portal"
+                    className="px-6 py-2.5 rounded-full bg-[#0062D1] hover:bg-[#004EA8] text-white text-sm font-semibold transition-colors shadow-xs"
+                  >
+                    Browse active opportunities
+                  </Link>
+                  <Link
+                    to="/login"
+                    state={{ defaultTab: 'admin' }}
+                    className="px-6 py-2.5 rounded-full bg-white hover:bg-[#F7F8FA] text-[#0062D1] border border-[#0062D1] text-sm font-semibold transition-colors"
+                  >
+                    Employer Portal
+                  </Link>
+                </div>
+              </motion.div>
+
+              {/* Direct Search & Filter Bar */}
+              <form
+                onSubmit={handleSearchSubmit}
+                className="bg-white border border-[#E2E4E9] rounded-2xl shadow-[0_6px_24px_rgba(16,24,40,0.05)] p-3 flex flex-col md:flex-row items-stretch md:items-center gap-2.5 text-left max-w-[920px] mx-auto"
+              >
+                <div className="flex-[1.3] relative flex items-center">
+                  <SearchRegular aria-hidden="true" className="w-4 h-4 text-[#6B7280] absolute left-3.5 pointer-events-none" />
                   <input
                     type="text"
+                    name="q"
+                    autoComplete="off"
+                    aria-label="Search skills, designations, or companies"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Skills, Designations, Companies..."
-                    className="w-full pl-11 pr-3 py-3 text-sm font-sans bg-slate-50 md:bg-transparent rounded-lg border border-slate-200 md:border-0 focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder:text-slate-400"
+                    placeholder="Skills, designations, companies…"
+                    className="w-full pl-10 pr-4 py-2 text-[13px] font-medium bg-[#F7F8FA] focus:bg-white rounded-full border border-[#E2E4E9] focus-visible:border-[#0062D1] focus-visible:ring-2 focus-visible:ring-[#0062D1]/25 focus-visible:outline-none text-[#111827] placeholder:text-[#9CA3AF]"
                   />
                 </div>
 
-                {/* Experience Dropdown */}
-                <div className="md:col-span-3 border-t md:border-t-0 md:border-l border-slate-200 pl-0 md:pl-3 relative flex items-center">
-                  <Briefcase className="w-4 h-4 text-slate-400 absolute left-3 md:left-5 pointer-events-none" />
+                <div className="flex-1 relative flex items-center">
+                  <BriefcaseRegular aria-hidden="true" className="w-4 h-4 text-[#6B7280] absolute left-3.5 pointer-events-none" />
                   <select
+                    name="experience"
                     value={selectedExperience}
                     onChange={(e) => setSelectedExperience(e.target.value)}
-                    className="w-full pl-9 pr-4 py-3 text-sm font-sans bg-slate-50 md:bg-transparent rounded-lg border border-slate-200 md:border-0 focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-700 cursor-pointer"
+                    aria-label="Experience level"
+                    className="w-full pl-10 pr-4 py-2 text-[13px] font-medium bg-[#F7F8FA] focus:bg-white rounded-full border border-[#E2E4E9] focus-visible:border-[#0062D1] focus-visible:ring-2 focus-visible:ring-[#0062D1]/25 focus-visible:outline-none text-[#4B5563] cursor-pointer"
                   >
                     <option value="">Experience (All)</option>
                     <option value="fresher">Fresher / Graduate</option>
@@ -221,441 +592,655 @@ export default function UnifiedLandingPage() {
                   </select>
                 </div>
 
-                {/* Location Input */}
-                <div className="md:col-span-2 border-t md:border-t-0 md:border-l border-slate-200 pl-0 md:pl-3 relative flex items-center">
-                  <MapPin className="w-4 h-4 text-slate-400 absolute left-3 md:left-5 pointer-events-none" />
+                <div className="flex-1 relative flex items-center">
+                  <LocationRegular aria-hidden="true" className="w-4 h-4 text-[#6B7280] absolute left-3.5 pointer-events-none" />
                   <input
                     type="text"
+                    name="location"
+                    autoComplete="off"
+                    aria-label="Job location"
                     value={selectedLocation}
                     onChange={(e) => setSelectedLocation(e.target.value)}
-                    placeholder="Location"
-                    className="w-full pl-9 pr-3 py-3 text-sm font-sans bg-slate-50 md:bg-transparent rounded-lg border border-slate-200 md:border-0 focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder:text-slate-400"
+                    placeholder="Location…"
+                    className="w-full pl-10 pr-4 py-2 text-[13px] font-medium bg-[#F7F8FA] focus:bg-white rounded-full border border-[#E2E4E9] focus-visible:border-[#0062D1] focus-visible:ring-2 focus-visible:ring-[#0062D1]/25 focus-visible:outline-none text-[#111827] placeholder:text-[#9CA3AF]"
                   />
                 </div>
 
-                {/* Search Button */}
-                <div className="md:col-span-2">
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all hover:shadow-lg hover:shadow-blue-600/30 active:scale-[0.99]"
-                  >
-                    <span>Search</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-
+                <FluentButton type="submit" appearance="primary" shape="circular" className="shrink-0">
+                  Search roles
+                </FluentButton>
               </form>
 
-              {/* Popular Trend Filters */}
-              <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-slate-500 font-medium flex items-center gap-1">
-                  <TrendingUp className="w-3.5 h-3.5 text-blue-600" />
-                  Trending:
-                </span>
-                {['Remote Roles', 'Full Stack Developer', 'Python / AI', 'DevOps & Cloud', 'SDE-2', 'Fresher Opportunities'].map((tag) => (
+              <div className="flex flex-wrap items-center justify-center gap-1.5 text-[12px]">
+                <span className="text-[#4B5563] font-medium mr-1">Trending:</span>
+                {TRENDING_TAGS.map((tag) => (
                   <button
                     key={tag}
                     type="button"
                     onClick={() => handleQuickTagClick(tag)}
-                    className="px-2.5 py-1 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 rounded-md text-slate-600 transition-colors"
+                    className="px-3 py-1 rounded-full bg-white border border-[#E2E4E9] hover:border-[#0062D1] hover:text-[#0062D1] focus-visible:ring-2 focus-visible:ring-[#0062D1]/30 focus-visible:outline-none text-[#4B5563] font-medium transition-colors cursor-pointer"
                   >
                     {tag}
                   </button>
                 ))}
               </div>
             </div>
+          </section>
 
-          </div>
-
-          {/* Bottom Trust Row */}
-          <div className="pt-6 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs text-slate-500 font-medium">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>5,000+ Verified Openings</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>350+ Enterprise Employers</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Zero Resume Spammers</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Direct Fast-Track Hiring</span>
-            </div>
-          </div>
-
-        </section>
-
-        {/* ========================================================
-            FEATURED CORPORATE OPENINGS (Requirement 4)
-            ======================================================== */}
-        <section className="py-20 px-6 md:px-12 bg-slate-50/70 border-t border-b border-slate-200">
-          <div className="max-w-[1600px] mx-auto">
-            
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <div>
-                <span className="text-xs uppercase tracking-wider font-mono text-blue-700 font-bold block mb-2">
-                  DIRECT RECRUITMENT PIPELINE
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-                  Featured High-Impact Opportunities
-                </h2>
-              </div>
-              <Link 
-                to="/job-portal"
-                className="inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:text-blue-800 transition-colors"
-              >
-                <span>Browse All 500+ Open Positions</span>
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {/* 6 Corporate Job Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {FEATURED_JOBS.map((job) => (
-                <div 
-                  key={job.id}
-                  className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-blue-600 hover:shadow-lg hover:shadow-blue-900/5 transition-all duration-300 group"
-                >
-                  <div>
-                    {/* Top Row: Company & Type */}
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center font-bold text-blue-700 text-sm">
-                          {job.company.substring(0, 2).toUpperCase()}
-                        </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-slate-900">{job.company}</h4>
-                          <span className="text-xs text-slate-500">{job.department}</span>
-                        </div>
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        {job.type}
-                      </span>
-                    </div>
-
-                    {/* Job Title */}
-                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors mb-3">
-                      {job.role}
-                    </h3>
-
-                    {/* Metadata: Location, Exp, CTC */}
-                    <div className="space-y-1.5 text-xs text-slate-600 mb-5">
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{job.location}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Briefcase className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{job.experience} · <strong>{job.salary}</strong></span>
-                      </div>
-                    </div>
-
-                    {/* Skill Tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {job.tags.map((tag) => (
-                        <span key={tag} className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">
-                          {tag}
-                        </span>
+          {/* 2. AMPLITUDE 01-STYLE CONTINUOUS RUNNING TRUSTED PARTNER MARQUEE */}
+          <section aria-label="Trusted hiring partners" className="bg-[#F7F8FA] border-b border-[#E2E4E9] py-6">
+            <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-center">
+              <p className="text-xs font-semibold text-[#111827]">
+                Trusted hiring partners
+              </p>
+              <div className="thozhil-marquee-wrapper relative py-1">
+                <div className="thozhil-marquee-track">
+                  {[0, 1].map((copyIdx) => (
+                    <div
+                      key={copyIdx}
+                      aria-hidden={copyIdx === 1}
+                      className="flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12 shrink-0"
+                    >
+                      {FEATURED_JOBS.map((job) => (
+                        <button
+                          key={`${copyIdx}-${job.id}`}
+                          type="button"
+                          tabIndex={copyIdx === 1 ? -1 : undefined}
+                          onClick={() => navigate(`/job-portal?q=${encodeURIComponent(job.company)}`)}
+                          className="inline-flex items-center gap-2.5 text-[#374151] hover:text-[#0062D1] px-2.5 py-1.5 rounded-xl hover:bg-white/90 border border-transparent hover:border-[#E2E4E9] transition-colors cursor-pointer shrink-0 focus-visible:ring-2 focus-visible:ring-[#0062D1]/30 focus-visible:outline-none"
+                        >
+                          <EmployerMark company={job.company} className="w-8 h-8 shrink-0" />
+                          <span className="text-sm font-semibold tracking-tight whitespace-nowrap">{job.company}</span>
+                        </button>
                       ))}
                     </div>
-                  </div>
-
-                  {/* Card Bottom: Evaluation Model & Apply CTA */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                    <span className="text-[11px] font-mono text-slate-500 truncate" title={job.evaluationModel}>
-                      ⚡ {job.evaluationModel}
-                    </span>
-                    <Link
-                      to={`/job-portal?role=${encodeURIComponent(job.role)}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white text-xs font-bold transition-all shrink-0"
-                    >
-                      <span>Apply</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-
+                  ))}
                 </div>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
-        {/* ========================================================
-            HYRING-STYLE ARCHITECTURE: The 5 Modules Behind Every Job
-            ======================================================== */}
-        <section className="py-24 px-6 md:px-12 max-w-[1600px] mx-auto">
-          <div className="max-w-4xl mb-16">
-            <span className="text-xs uppercase tracking-wider font-mono text-blue-700 font-bold block mb-3">
-              THE TALENT OPERATING SYSTEM
-            </span>
-            <SplitText
-              as="h2"
-              lines={[
-                "Traditional hiring black holes are broken.",
-                "THOZHIL powers verified applications through air-gapped Docker coding and conversational AI interviews.",
-                "From discovery to offer deliberation — transparent, objective, and verified."
-              ]}
-              className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight leading-tight text-slate-900"
-            />
-          </div>
-
-          {/* 3 Pillar Cards: Candidate Experience vs Recruiter Control */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 border border-slate-200 rounded-xl bg-white hover:border-blue-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold mb-6">
-                  <GraduationCap className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">For Job Seekers & Graduates</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  One unified verified profile. Complete technical assessments once in an air-gapped IDE and interview directly with AI voice rooms without waiting weeks for initial recruiter responses.
-                </p>
               </div>
-              <Link 
-                to="/job-portal"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 hover:text-blue-900"
-              >
-                <span>Explore Opportunities</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
+          </section>
 
-            <div className="p-8 border border-slate-200 rounded-xl bg-white hover:border-blue-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold mb-6">
-                  <Building2 className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">For Recruiters & Talent Teams</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  Zero resume spam. Our NLP screener extracts skills and runs structured technical evaluations automatically, presenting ranked candidate scorecards with transparent proctoring logs.
-                </p>
-              </div>
-              <Link 
-                to="/login"
-                state={{ defaultTab: 'admin' }}
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 hover:text-blue-900"
-              >
-                <span>Open Recruiter Portal</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="p-8 border border-slate-200 rounded-xl bg-white hover:border-blue-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold mb-6">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">For Engineering Leads & Authorities</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  Review real sprint code submissions through the AI Project Analyser, inspect multi-model AI critiques, and record irrevocable hiring decisions on a sovereign, auditable candidate ledger.
-                </p>
-              </div>
-              <Link 
-                to="/login"
-                state={{ defaultTab: 'admin' }}
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 hover:text-blue-900"
-              >
-                <span>Access Authority Room</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-        </section>
-
-        {/* ========================================================
-            HORIZONTAL MODULE TRACK (Pinned Section)
-            ======================================================== */}
-        <HorizontalModuleTrack />
-
-        {/* ========================================================
-            HARDENED DOCKER SANDBOX (Deep Midnight Navy Showcase)
-            ======================================================== */}
-        <section id="sandbox" className="theme-dark bg-[#071324] text-white py-24 px-6 md:px-12 border-b border-slate-800">
-          <div className="max-w-[1600px] mx-auto">
-            
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-8 border-b border-slate-800">
-              <div>
-                <span className="text-xs uppercase tracking-[0.18em] font-mono text-blue-400 block mb-2">
-                  AIR-GAPPED EXECUTION
-                </span>
-                <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-                  Multi-Language Docker Sandbox.
-                </h2>
-              </div>
-              <p className="text-slate-300 max-w-md text-sm leading-relaxed">
-                Zero network access, root privilege dropping, hard 256MB memory ceilings, and strict CPU quotas ensure candidate code runs in an isolated, tamper-proof environment.
+          {/* 3. SKY-FRAMED INTERACTIVE PRODUCT STUDIO SHOWCASE */}
+          <section className="py-12 sm:py-16 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center space-y-2.5 max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-[34px] font-semibold tracking-[-0.025em] leading-[1.16] text-[#0F172A]">
+                Verified evaluation architecture
+              </h2>
+              <p className="text-[15px] text-[#475569] leading-[1.62]">
+                Explore every core module and verify container isolation, voice rooms, and resume screening live.
               </p>
             </div>
 
-            {/* 4 Runtimes Matrix */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                {
-                  lang: 'Python 3.12',
-                  tag: 'python:3.12-slim',
-                  compile: 'Direct execution',
-                  exec: 'python3 solution.py',
-                  color: 'text-amber-400',
-                },
-                {
-                  lang: 'Node.js 20',
-                  tag: 'node:20-slim',
-                  compile: 'V8 JIT compilation',
-                  exec: 'node solution.js',
-                  color: 'text-emerald-400',
-                },
-                {
-                  lang: 'C++ 17',
-                  tag: 'gcc:13',
-                  compile: 'g++ -O2 -std=c++17 -o solution',
-                  exec: './solution',
-                  color: 'text-sky-400',
-                },
-                {
-                  lang: 'Java 17',
-                  tag: 'eclipse-temurin:17-jdk-alpine',
-                  compile: 'javac Solution.java',
-                  exec: 'java Solution',
-                  color: 'text-purple-400',
-                },
-              ].map((r, i) => (
-                <div key={i} className="p-6 bg-[#0b1c3d] border border-slate-800 rounded-lg flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest">
-                        RUNTIME 0{i + 1}
-                      </span>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            {/* Signature Sky-Blue Framed App Window */}
+            <div className="rounded-2xl border-[5px] border-[#BAE6FD]/85 bg-white shadow-[0_20px_50px_rgba(0,98,209,0.09)] overflow-hidden">
+              {/* App Chrome Header */}
+              <div className="px-4 sm:px-6 py-3 bg-[#F7F8FA] border-b border-[#E2E4E9] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <Link
+                    to="/authority"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0062D1] hover:bg-[#004EA8] text-white text-xs font-semibold transition-colors"
+                  >
+                    <AddRegular className="w-3.5 h-3.5" />
+                    <span>Create</span>
+                  </Link>
+                  <span className="hidden sm:inline text-xs font-medium text-[#475569]">
+                    THOZHIL Platform Studio
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <Link
+                    to="/job-portal"
+                    className="text-xs font-semibold text-[#0062D1] hover:underline"
+                  >
+                    Open Job Portal
+                  </Link>
+                </div>
+              </div>
+
+              {/* Full-Width 6 Category Tiles + Trust Commitments */}
+              <div className="p-5 sm:p-7 space-y-5 bg-white">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+                  {CATEGORY_TILES.map((tile, idx) => {
+                    const Illust = tile.Illust;
+                    return (
+                      <motion.div
+                        key={tile.title}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.32, delay: 0.08 + idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                        whileHover={{ y: -4 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <Link
+                          to={tile.to}
+                          className="relative bg-gradient-to-b from-[#EFF6FF] to-[#DBEAFE]/75 border border-blue-200/80 hover:border-[#0062D1] rounded-2xl pt-4 pb-3 px-3 flex flex-col items-center justify-between text-center min-h-[154px] transition-[border-color,box-shadow] duration-200 hover:shadow-[0_12px_26px_rgba(0,98,209,0.12)] group overflow-hidden focus-visible:ring-2 focus-visible:ring-[#0062D1]/40 focus-visible:outline-none"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -top-6 -right-6 w-24 h-32 bg-white/50 rotate-[28deg] rounded-xl transition-transform duration-500 ease-out group-hover:-translate-x-10"
+                          />
+                          <div className="relative z-10 space-y-0.5">
+                            <span className="block text-[13.5px] font-semibold tracking-[-0.01em] text-[#0F172A] group-hover:text-[#0062D1] transition-colors leading-snug">
+                              {tile.title}
+                            </span>
+                            <span className="block text-[11.5px] font-medium text-[#64748B]">
+                              {tile.subtitle}
+                            </span>
+                          </div>
+                          <div className="relative z-10 mt-1.5">
+                            <Illust className="w-[82px] h-[72px]" />
+                          </div>
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Trust Commitments Strip */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[12px] font-medium text-[#475569]">
+                  {TRUST_COMMITMENTS.map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-center gap-2.5 bg-[#F7F8FA] border border-[#E2E4E9] rounded-xl px-3.5 py-2.5"
+                    >
+                      <TrustBadge3D kind={item.kind} className="w-7 h-7 shrink-0" />
+                      <span className="text-[#0F172A] font-semibold leading-tight">{item.label}</span>
                     </div>
-                    <h3 className={`text-xl font-bold font-sans tracking-tight mb-2 ${r.color}`}>
-                      {r.lang}
-                    </h3>
-                    <code className="text-xs font-mono text-slate-400 block mb-6 pb-4 border-b border-slate-800">
-                      {r.tag}
-                    </code>
-                    <div className="space-y-3 text-xs font-mono text-slate-400">
-                      <div>
-                        <span className="text-slate-500 block">COMPILE:</span>
-                        <span className="text-slate-300">{r.compile}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-16">
+            {/* 4. FEATURED HIGH-IMPACT OPPORTUNITIES (Horizontal Carousel) */}
+            <motion.section
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.14 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-6 pt-6 border-t border-[#E2E4E9]"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.025em] text-[#111827] flex items-center gap-3">
+                    <span className="w-1 h-6 bg-[#0062D1] rounded-full shrink-0" />
+                    <span>Featured High-Impact Opportunities</span>
+                  </h2>
+                  <p className="text-sm text-[#4B5563] mt-1 pl-4">
+                    Direct recruitment pipeline across verified engineering teams
+                  </p>
+                </div>
+
+                <Link
+                  to="/job-portal"
+                  className="inline-flex items-center gap-1.5 self-start sm:self-center px-4 py-1.5 rounded-full bg-white border border-[#E2E4E9] hover:border-[#0062D1] text-[13px] font-semibold text-[#0062D1] transition-colors"
+                >
+                  <span>Browse all 500+ open positions</span>
+                </Link>
+              </div>
+
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => scrollJobs('left')}
+                  aria-label="Scroll opportunities left"
+                  className="hidden md:flex absolute -left-3 top-[118px] -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-sm border border-[#E2E4E9] items-center justify-center text-[#4B5563] hover:text-[#0062D1] transition-colors cursor-pointer"
+                >
+                  <ChevronLeftRegular className="w-5 h-5" />
+                </button>
+
+                <div
+                  ref={jobsScrollerRef}
+                  onMouseDown={handleScrollerMouseDown}
+                  onDragStart={(e) => e.preventDefault()}
+                  onClickCapture={handleScrollerClickCapture}
+                  className={`flex gap-5 overflow-x-auto pt-2 pb-2 select-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${
+                    isDraggingCards
+                      ? 'scroll-auto cursor-grabbing'
+                      : 'scroll-smooth cursor-grab'
+                  }`}
+                >
+                  {FEATURED_JOBS.map((job) => (
+                    <FeaturedOpportunityCard
+                      key={job.id}
+                      job={job}
+                      isSaved={!!savedJobs[job.id]}
+                      onToggleSave={toggleSaveJob}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => scrollJobs('right')}
+                  aria-label="Scroll opportunities right"
+                  className="flex absolute right-0 sm:-right-3 top-[118px] -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-sm border border-[#E2E4E9] items-center justify-center text-[#4B5563] hover:text-[#0062D1] transition-colors cursor-pointer"
+                >
+                  <ChevronRightRegular className="w-5 h-5" />
+                </button>
+              </div>
+            </motion.section>
+
+            {/* 5. FIVE CORE TALENT MODULES (#modules Interactive Master-Detail Showcase) */}
+            <HorizontalModuleTrack />
+
+            {/* 6. HOW THOZHIL SERVES EACH ROLE */}
+            <motion.section
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.14 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-6 pt-2"
+            >
+              <div className="max-w-3xl space-y-3">
+                <h2 className="font-display text-[26px] sm:text-[32px] font-bold tracking-[-0.03em] leading-[1.15] text-[#0F172A] flex items-center gap-3">
+                  <span className="w-1 h-7 bg-[#0062D1] rounded-full shrink-0" />
+                  <span>Traditional hiring black holes are broken.</span>
+                </h2>
+                <p className="font-sans text-[16px] sm:text-[18.5px] font-normal tracking-[-0.015em] leading-[1.58] text-[#334155] max-w-[54ch] pl-4">
+                  THOZHIL powers verified applications through{' '}
+                  <span className="font-semibold text-[#0F172A]">air-gapped Docker coding</span>{' '}
+                  and{' '}
+                  <span className="font-semibold text-[#0F172A]">structured technical interviews.</span>
+                </p>
+                <div className="pl-4 pt-0.5 flex items-center gap-2 font-sans text-[13.5px] font-medium tracking-[-0.005em] text-[#475569]">
+                  <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0" />
+                  <span>From discovery to offer deliberation, transparent, objective, and verified.</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <motion.div
+                  whileHover={{ y: -5 }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+                  className="group/role bg-white border border-[#E2E4E9] hover:border-[#0062D1]/70 hover:shadow-[0_18px_36px_rgba(0,98,209,0.09)] rounded-2xl overflow-hidden flex flex-col justify-between transition-[border-color,box-shadow] duration-200"
+                >
+                  <div className="relative px-6 pt-6 pb-5 bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFF] to-[#DBEAFE]/65 border-b border-blue-100/80 overflow-hidden">
+                    <svg
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-3 -bottom-4 w-36 h-32 text-blue-500/10 transition-transform duration-500 ease-out group-hover/role:scale-110"
+                      viewBox="0 0 140 120"
+                      fill="none"
+                    >
+                      <circle cx="105" cy="90" r="46" stroke="currentColor" strokeWidth="14" />
+                      <circle cx="105" cy="90" r="24" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" />
+                    </svg>
+                    <div className="relative z-10 flex items-center justify-between gap-4">
+                      <div className="relative overflow-hidden w-[68px] h-[68px] rounded-2xl bg-gradient-to-b from-white to-[#EFF6FF] border border-blue-200/80 group-hover/role:border-[#0062D1]/70 flex items-center justify-center p-2 shadow-[0_10px_22px_rgba(0,98,209,0.1)] transition-[border-color,box-shadow] duration-200">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-5 -right-5 w-14 h-24 bg-white/75 rotate-[28deg] rounded-lg transition-transform duration-500 ease-out group-hover/role:-translate-x-8"
+                        />
+                        <Graduates3DIcon className="w-12 h-12 relative z-10" />
                       </div>
-                      <div>
-                        <span className="text-slate-500 block">EXECUTE:</span>
-                        <span className="text-slate-300">{r.exec}</span>
-                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-[#0062D1]/80 bg-white/90 border border-blue-200/70 px-2.5 py-1 rounded-full tabular-nums">
+                        01
+                      </span>
                     </div>
                   </div>
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                    <div className="space-y-2.5">
+                      <h3 className="font-display text-[17.5px] font-bold tracking-[-0.02em] leading-[1.28] text-[#0F172A] group-hover/role:text-[#0062D1] transition-colors">
+                        For Job Seekers &amp; Graduates
+                      </h3>
+                      <p className="font-sans text-[13.5px] text-[#475569] leading-[1.68]">
+                        One unified verified profile. Complete technical assessments once in an air-gapped IDE and interview directly in structured voice rooms without waiting weeks for initial recruiter responses.
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-[#E2E4E9]/70 flex items-center justify-between">
+                      <Link
+                        to="/job-portal"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EAF2FE] hover:bg-[#0062D1] text-[#0062D1] hover:text-white text-[13px] font-semibold transition-colors w-fit focus-visible:ring-2 focus-visible:ring-[#0062D1]/40 focus-visible:outline-none"
+                      >
+                        <span>Explore opportunities</span>
+                        <ArrowRightRegular aria-hidden="true" className="w-3.5 h-3.5 transition-transform duration-200 group-hover/role:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
 
-                  <div className="mt-8 pt-4 border-t border-slate-800 text-[11px] font-mono text-slate-400">
-                    network_mode: "none"
+                <motion.div
+                  whileHover={{ y: -5 }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+                  className="group/role bg-white border border-[#E2E4E9] hover:border-[#059669]/70 hover:shadow-[0_18px_36px_rgba(5,150,105,0.09)] rounded-2xl overflow-hidden flex flex-col justify-between transition-[border-color,box-shadow] duration-200"
+                >
+                  <div className="relative px-6 pt-6 pb-5 bg-gradient-to-br from-[#ECFDF5] via-[#F6FEF9] to-[#D1FAE5]/65 border-b border-emerald-100/80 overflow-hidden">
+                    <svg
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-3 -bottom-4 w-36 h-32 text-emerald-500/10 transition-transform duration-500 ease-out group-hover/role:scale-110"
+                      viewBox="0 0 140 120"
+                      fill="none"
+                    >
+                      <circle cx="105" cy="90" r="46" stroke="currentColor" strokeWidth="14" />
+                      <circle cx="105" cy="90" r="24" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" />
+                    </svg>
+                    <div className="relative z-10 flex items-center justify-between gap-4">
+                      <div className="relative overflow-hidden w-[68px] h-[68px] rounded-2xl bg-gradient-to-b from-white to-[#ECFDF5] border border-emerald-200/80 group-hover/role:border-[#059669]/70 flex items-center justify-center p-2 shadow-[0_10px_22px_rgba(5,150,105,0.1)] transition-[border-color,box-shadow] duration-200">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-5 -right-5 w-14 h-24 bg-white/75 rotate-[28deg] rounded-lg transition-transform duration-500 ease-out group-hover/role:-translate-x-8"
+                        />
+                        <Recruiters3DIcon className="w-12 h-12 relative z-10" />
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-[#059669]/80 bg-white/90 border border-emerald-200/70 px-2.5 py-1 rounded-full tabular-nums">
+                        02
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                    <div className="space-y-2.5">
+                      <h3 className="font-display text-[17.5px] font-bold tracking-[-0.02em] leading-[1.28] text-[#0F172A] group-hover/role:text-[#059669] transition-colors">
+                        For Recruiters &amp; Talent Teams
+                      </h3>
+                      <p className="font-sans text-[13.5px] text-[#475569] leading-[1.68]">
+                        Zero resume spam. Our qualification screener extracts skills and runs structured technical evaluations systematically, presenting ranked candidate scorecards with transparent proctoring logs.
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-[#E2E4E9]/70 flex items-center justify-between">
+                      <Link
+                        to="/login"
+                        state={{ defaultTab: 'admin' }}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ECFDF5] hover:bg-[#059669] text-[#059669] hover:text-white text-[13px] font-semibold transition-colors w-fit focus-visible:ring-2 focus-visible:ring-[#059669]/40 focus-visible:outline-none"
+                      >
+                        <span>Open recruiter portal</span>
+                        <ArrowRightRegular aria-hidden="true" className="w-3.5 h-3.5 transition-transform duration-200 group-hover/role:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ y: -5 }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+                  className="group/role bg-white border border-[#E2E4E9] hover:border-[#4F46E5]/70 hover:shadow-[0_18px_36px_rgba(79,70,229,0.09)] rounded-2xl overflow-hidden flex flex-col justify-between transition-[border-color,box-shadow] duration-200"
+                >
+                  <div className="relative px-6 pt-6 pb-5 bg-gradient-to-br from-[#EEF2FF] via-[#F7F8FF] to-[#E0E7FF]/65 border-b border-indigo-100/80 overflow-hidden">
+                    <svg
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-3 -bottom-4 w-36 h-32 text-indigo-500/10 transition-transform duration-500 ease-out group-hover/role:scale-110"
+                      viewBox="0 0 140 120"
+                      fill="none"
+                    >
+                      <circle cx="105" cy="90" r="46" stroke="currentColor" strokeWidth="14" />
+                      <circle cx="105" cy="90" r="24" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" />
+                    </svg>
+                    <div className="relative z-10 flex items-center justify-between gap-4">
+                      <div className="relative overflow-hidden w-[68px] h-[68px] rounded-2xl bg-gradient-to-b from-white to-[#EEF2FF] border border-indigo-200/80 group-hover/role:border-[#4F46E5]/70 flex items-center justify-center p-2 shadow-[0_10px_22px_rgba(79,70,229,0.1)] transition-[border-color,box-shadow] duration-200">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-5 -right-5 w-14 h-24 bg-white/75 rotate-[28deg] rounded-lg transition-transform duration-500 ease-out group-hover/role:-translate-x-8"
+                        />
+                        <Authority3DIcon className="w-12 h-12 relative z-10" />
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-[#4F46E5]/80 bg-white/90 border border-indigo-200/70 px-2.5 py-1 rounded-full tabular-nums">
+                        03
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                    <div className="space-y-2.5">
+                      <h3 className="font-display text-[17.5px] font-bold tracking-[-0.02em] leading-[1.28] text-[#0F172A] group-hover/role:text-[#4F46E5] transition-colors">
+                        For Engineering Leads &amp; Authorities
+                      </h3>
+                      <p className="font-sans text-[13.5px] text-[#475569] leading-[1.68]">
+                        Review real sprint code submissions through the Project Analyser, inspect structured code critiques, and record hiring decisions cleanly on a transparent, auditable candidate ledger.
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-[#E2E4E9]/70 flex items-center justify-between">
+                      <Link
+                        to="/login"
+                        state={{ defaultTab: 'admin' }}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF2FF] hover:bg-[#4F46E5] text-[#4F46E5] hover:text-white text-[13px] font-semibold transition-colors w-fit focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+                      >
+                        <span>Access authority room</span>
+                        <ArrowRightRegular aria-hidden="true" className="w-3.5 h-3.5 transition-transform duration-200 group-hover/role:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.section>
+
+            {/* 7. MULTI-LANGUAGE DOCKER SANDBOX (#sandbox Split Editorial Showcase) */}
+            <motion.section
+              id="sandbox"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.14 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="scroll-mt-[76px] pt-8 border-t border-[#E2E4E9]"
+            >
+              <div className="relative flex flex-col lg:flex-row items-stretch">
+                {/* Left Tinted Diagram & Editorial Copy Card (Reference Left Panel) */}
+                <div className="lg:w-[40%] rounded-2xl bg-gradient-to-br from-[#F4F7FC] via-[#F9FBFF] to-[#EEF4FD] border border-[#E2E8F0] p-6 sm:p-7 lg:pr-12 flex flex-col justify-between gap-4 relative z-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#DBEAFE] font-sans text-[11.5px] font-semibold text-[#0062D1] shadow-2xs">
+                      <ShieldCheckmarkFilled aria-hidden="true" className="w-3.5 h-3.5" />
+                      <span>Isolated execution</span>
+                    </span>
+                  </div>
+
+                  <SandboxIsolationDiagram runtime={DOCKER_RUNTIMES[activeRuntimeIdx]} />
+
+                  <div className="space-y-2">
+                    <h2 className="font-display text-[22px] sm:text-[26px] font-bold tracking-[-0.025em] leading-[1.2] text-[#0F172A]">
+                      Multi-Language Docker Sandbox
+                    </h2>
+                    <p className="font-sans text-[13.5px] text-[#475569] leading-[1.62]">
+                      Zero network access, root privilege dropping, hard 256MB memory ceilings, and strict CPU quotas ensure candidate code runs in an isolated, tamper-proof environment.
+                    </p>
                   </div>
                 </div>
-              ))}
-            </div>
 
-            {/* Security Table Bar */}
-            <div className="mt-8 p-6 bg-[#0b1c3d] border border-slate-800 rounded-lg grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-              <div>
-                <span className="text-slate-400 block">MEMORY LIMIT</span>
-                <span className="text-white font-bold">256 MB Hard Cap</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block">CPU QUOTA</span>
-                <span className="text-white font-bold">1.0 vCPU Cores</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block">EXECUTION TIMEOUT</span>
-                <span className="text-white font-bold">10s (SIGKILL)</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block">CAPABILITIES</span>
-                <span className="text-white font-bold">cap_drop=["ALL"]</span>
-              </div>
-            </div>
+                {/* Right Overlapping White Container Directory Card (Reference Right Panel) */}
+                <div className="mt-4 lg:mt-0 lg:w-[64%] lg:-ml-6 bg-white border border-[#E2E8F0] rounded-2xl shadow-[0_14px_38px_rgba(15,23,42,0.06)] p-5 sm:p-7 relative z-10 flex flex-col justify-between space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#0F172A]">
+                      Container runtimes &amp; policy
+                    </h3>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1 rounded-full">
+                      <LockClosedRegular aria-hidden="true" className="w-3.5 h-3.5 text-[#0062D1]" />
+                      <span>network_mode: &quot;none&quot;</span>
+                    </span>
+                  </div>
 
+                  {/* 2x2 Pill-Bordered Runtime Cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {DOCKER_RUNTIMES.map((r, i) => {
+                      const isActive = i === activeRuntimeIdx;
+                      return (
+                        <button
+                          key={r.lang}
+                          type="button"
+                          onClick={() => setActiveRuntimeIdx(i)}
+                          aria-pressed={isActive}
+                          className={`rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0062D1]/35 focus-visible:outline-none ${
+                            isActive
+                              ? 'border-2 border-[#0062D1] bg-[#F8FAFF] shadow-[0_6px_16px_rgba(0,98,209,0.08)]'
+                              : 'border border-[#E2E8F0] bg-white hover:border-[#0062D1]/60 hover:bg-[#F8FAFC]'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center shrink-0 p-1">
+                              <RuntimeMark lang={r.lang} className="w-8 h-8" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="font-display text-[15px] font-bold tracking-[-0.015em] text-[#0F172A] tabular-nums truncate">
+                                  {r.lang}
+                                </span>
+                                {isActive ? (
+                                  <span className="px-2 py-0.5 rounded-full bg-[#E6F4EA] text-[#137333] font-sans text-[10px] font-semibold shrink-0">
+                                    Active
+                                  </span>
+                                ) : null}
+                              </div>
+                              <div className="font-mono text-[11px] font-medium text-[#64748B] truncate mt-0.5">
+                                {r.tag}
+                              </div>
+                            </div>
+                          </div>
+                          <ChevronRightRegular
+                            aria-hidden="true"
+                            className={`w-4 h-4 shrink-0 transition-transform ${
+                              isActive ? 'text-[#0062D1] translate-x-0.5' : 'text-[#94A3B8]'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Active Runtime Compile / Execute / CLI Strip */}
+                  <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <div>
+                          <span className="font-sans font-medium text-[#64748B]">Compile: </span>
+                          <span
+                            className={
+                              /^(g\+\+|javac)\b/.test(DOCKER_RUNTIMES[activeRuntimeIdx].compile)
+                                ? 'font-mono font-medium text-[#0F172A]'
+                                : 'font-sans font-medium text-[#0F172A]'
+                            }
+                          >
+                            {DOCKER_RUNTIMES[activeRuntimeIdx].compile}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="font-sans font-medium text-[#64748B]">Execute: </span>
+                          <code className="font-mono font-medium text-[#0F172A]">
+                            {DOCKER_RUNTIMES[activeRuntimeIdx].exec}
+                          </code>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] font-medium text-[#475569] tabular-nums">
+                        <span className="px-2 py-0.5 rounded bg-white border border-[#E2E8F0]">256 MB</span>
+                        <span className="px-2 py-0.5 rounded bg-white border border-[#E2E8F0]">1.0 vCPU</span>
+                        <span className="px-2 py-0.5 rounded bg-white border border-[#E2E8F0]">10s SIGKILL</span>
+                        <span className="px-2 py-0.5 rounded bg-white border border-[#E2E8F0]">cap_drop=[&quot;ALL&quot;]</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-[#E2E8F0]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="px-2 py-0.5 rounded bg-[#E6F4EA] text-[#137333] text-[10.5px] font-sans font-semibold shrink-0">
+                          Verified
+                        </span>
+                        <AnimatePresence mode="wait">
+                          <motion.code
+                            key={DOCKER_RUNTIMES[activeRuntimeIdx].tag}
+                            initial={{ opacity: 0, y: 3 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -3 }}
+                            transition={{ duration: 0.12 }}
+                            className="truncate font-mono text-[11.5px] font-medium tracking-[-0.015em] text-[#0F172A]"
+                            title={DOCKER_RUNTIMES[activeRuntimeIdx].cli}
+                          >
+                            {DOCKER_RUNTIMES[activeRuntimeIdx].cli}
+                          </motion.code>
+                        </AnimatePresence>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleCopyCli}
+                        aria-live="polite"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#EAF2FE] text-[#0F172A] hover:text-[#0062D1] border border-[#D0D5DD] text-xs font-sans font-semibold transition-colors cursor-pointer shrink-0 focus-visible:ring-2 focus-visible:ring-[#0062D1]/30 focus-visible:outline-none"
+                      >
+                        {copiedCli ? (
+                          <>
+                            <CheckmarkRegular aria-hidden="true" className="w-3.5 h-3.5 text-[#137333]" />
+                            <span className="text-[#137333]">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <CopyRegular aria-hidden="true" className="w-3.5 h-3.5 text-[#0062D1]" />
+                            <span>Copy policy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center pt-0.5">
+                    <Link
+                      to="/candidate/coding-workspace"
+                      className="inline-flex items-center gap-1 font-sans text-[13.5px] font-semibold text-[#0062D1] hover:underline"
+                    >
+                      <span>Open Coding Sandbox</span>
+                      <ChevronRightRegular aria-hidden="true" className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </motion.section>
+
+            {/* 8. PLATFORM FIGURES */}
+            <motion.section
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="py-6 border-y border-[#E2E4E9]"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E4E9] text-[#111827]">
+                <div className="py-3 sm:py-0 sm:pr-6">
+                  <StatCounter value="5" suffix="" label="Integrated Assessment Modules" />
+                </div>
+                <div className="py-3 sm:py-0 sm:px-6">
+                  <StatCounter value="4" suffix=" Runtimes" label="Air-Gapped Docker Execution" />
+                </div>
+                <div className="py-3 sm:py-0 sm:px-6">
+                  <StatCounter value="6" suffix=" Stages" label="Structured Recruitment Machine" />
+                </div>
+                <div className="py-3 sm:py-0 sm:pl-6">
+                  <StatCounter value="100" suffix="%" label="Zero Host Network Leakage" />
+                </div>
+              </div>
+            </motion.section>
+
+            {/* 9. CALL TO ACTION */}
+            <motion.section
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="group/cta p-7 sm:p-10 bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFF] to-[#EAF2FE]/80 border border-blue-200/80 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-8"
+            >
+              <RecruitmentPipelineIllustration className="w-56 sm:w-64 lg:w-72 h-auto shrink-0" />
+              <div className="flex-1 flex flex-col xl:flex-row xl:items-center justify-between gap-6 w-full">
+                <div className="space-y-2 max-w-xl">
+                  <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-[-0.025em] leading-[1.2] text-[#0F172A]">
+                    Transform your recruitment pipeline today.
+                  </h2>
+                  <p className="font-sans text-[#475569] text-sm sm:text-[15px] leading-[1.64]">
+                    Explore opportunities across top technology leaders, or launch automated evaluation suites for your hiring pipeline.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <Link
+                    to="/job-portal"
+                    className="px-5 py-2.5 rounded-full bg-[#0062D1] hover:bg-[#004EA8] text-white font-semibold text-sm transition-colors"
+                  >
+                    Browse active opportunities
+                  </Link>
+                  <Link
+                    to="/login"
+                    state={{ defaultTab: 'admin' }}
+                    className="px-5 py-2.5 rounded-full bg-white hover:bg-[#F5F7FA] text-[#111827] border border-[#E2E4E9] font-semibold text-sm transition-colors"
+                  >
+                    Employer sign in
+                  </Link>
+                </div>
+              </div>
+            </motion.section>
           </div>
-        </section>
+        </main>
 
-        {/* ========================================================
-            STATS & METRICS COUNTERS
-            ======================================================== */}
-        <section className="py-20 px-6 md:px-12 bg-white border-b border-slate-200">
-          <div className="max-w-[1600px] mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-              <StatCounter
-                value="5"
-                suffix=""
-                label="Integrated Assessment Modules"
-              />
-              <StatCounter
-                value="4"
-                suffix=" Runtimes"
-                label="Air-Gapped Docker Execution"
-              />
-              <StatCounter
-                value="6"
-                suffix=" Stages"
-                label="Structured Recruitment Machine"
-              />
-              <StatCounter
-                value="100"
-                suffix="%"
-                label="Zero Host Network Leakage"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
-            VELOCITY-REACTIVE INFINITE MARQUEE
-            ======================================================== */}
-        <VelocitySkew>
-          <section className="theme-dark bg-[#071324] text-white border-b border-slate-800 py-3">
-            <ReactiveMarquee items={MARQUEE_TECH} baseSpeed={28} />
-          </section>
-        </VelocitySkew>
-
-        {/* ========================================================
-            FINAL CALL TO ACTION
-            ======================================================== */}
-        <section className="py-24 px-6 md:px-12 max-w-[1600px] mx-auto">
-          <div className="p-10 md:p-16 bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 rounded-2xl text-white text-center flex flex-col items-center justify-center relative overflow-hidden shadow-xl">
-            <span className="text-xs uppercase tracking-widest font-mono text-blue-200 mb-3 block">
-              ENTERPRISE RECRUITMENT READY
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight max-w-2xl mb-4 text-white">
-              Transform Your Recruitment Pipeline Today.
-            </h2>
-            <p className="text-blue-100 text-sm sm:text-base max-w-lg mb-8 leading-relaxed">
-              Explore opportunities across top technology leaders, or launch automated evaluation suites for your hiring pipeline.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/job-portal"
-                className="px-6 py-3.5 bg-white text-blue-900 hover:bg-blue-50 font-bold text-sm rounded-lg shadow-sm transition-all"
-              >
-                Browse Active Opportunities
-              </Link>
-              <Link
-                to="/login"
-                state={{ defaultTab: 'admin' }}
-                className="px-6 py-3.5 bg-blue-700/60 hover:bg-blue-700 text-white border border-blue-400/40 font-bold text-sm rounded-lg transition-all"
-              >
-                Employer Portal Sign In
-              </Link>
-            </div>
-          </div>
-        </section>
-
-      </main>
-
-      {/* Full-Width Monolithic Wordmark Footer */}
-      <VltFooter />
-    </div>
+        <VltFooter />
+      </div>
+    </MotionConfig>
   );
 }

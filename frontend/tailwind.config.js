@@ -87,8 +87,8 @@ export default {
         },
       },
       fontFamily: {
-        // Manrope is the ONE canonical sans — matches index.css html selector
-        sans:  ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+        // Plus Jakarta Sans + Inter for clean geometric sans hierarchy
+        sans:  ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         serif: ['Instrument Serif', 'Georgia', 'serif'],
         mono:  ['JetBrains Mono', 'Menlo', 'Consolas', 'monospace'],
       },

@@ -48,7 +48,7 @@ export const Landing = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Consolidated AI Resume Screening, Conversational Voice & Video Interviews, Sandboxed Coding Assessments, and Automated Intern Code Audits in one unified platform.
+            Consolidated Resume Screening, Conversational Voice &amp; Video Interviews, Sandboxed Coding Assessments, and Automated Intern Code Audits in one unified platform.
           </p>
         </div>
 

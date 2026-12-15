@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
-  Sparkles,
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
@@ -23,28 +22,28 @@ export const ThozhilLandingPage = () => {
   const modules = [
     {
       badge: 'Module 1',
-      title: 'AI Project Analyser',
+      title: 'Project Analyser',
       desc: 'Automated line-level review of code submissions against sprint deliverables with TTS voice synthesis.',
       icon: FileText,
       port: 'Port 5030'
     },
     {
       badge: 'Module 2',
-      title: 'AI Video Interviewer',
-      desc: 'Real-time conversational voice and video interviews with Sarvam AI STT/TTS and proctoring telemetry.',
+      title: 'Video Interviewer',
+      desc: 'Real-time conversational voice and video interviews with Sarvam STT/TTS and proctoring telemetry.',
       icon: Video,
       port: 'Port 5000'
     },
     {
       badge: 'Module 3',
-      title: 'AI Resume Screener',
+      title: 'Resume Screener',
       desc: 'Multi-dimensional resume parsing, semantic qualification scoring, gap analysis, and candidate ranking.',
       icon: FileCheck2,
       port: 'Port 5020'
     },
     {
       badge: 'Module 4',
-      title: 'AI Coding Sandbox',
+      title: 'Coding Sandbox',
       desc: 'Monaco IDE code workspace with hardened Docker container execution and automated unit test verdicts.',
       icon: Code2,
       port: 'Docker Sandbox'
@@ -114,10 +113,9 @@ export const ThozhilLandingPage = () => {
       <main className="flex-1 max-w-6xl mx-auto px-6 py-12 md:py-16 flex flex-col justify-center space-y-12 relative z-10 text-center">
         {/* Hero Title */}
         <div className="space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/30 text-blue-400 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-            <span>One Unified Platform • Five Integrated Modules</span>
-          </div>
+          <p className="text-xs font-semibold text-blue-400">
+            One Unified Platform · Five Integrated Modules
+          </p>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
             Enterprise Recruitment <br />
@@ -127,7 +125,7 @@ export const ThozhilLandingPage = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Consolidated AI Resume Screening, Conversational Voice & Video Interviews, Sandboxed Coding Assessments, and Automated Intern Code Audits in one seamless environment.
+            Consolidated Resume Screening, Conversational Voice &amp; Video Interviews, Sandboxed Coding Assessments, and Automated Intern Code Audits in one seamless environment.
           </p>
         </div>
 

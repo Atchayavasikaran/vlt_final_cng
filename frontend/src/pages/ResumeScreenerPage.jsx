@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Clock,
-  Sparkles,
   Search,
   Filter,
   ArrowRight,
@@ -37,6 +36,7 @@ export const ResumeScreenerPage = () => {
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState([]);
+  const [isDragOver, setIsDragOver] = useState(false);
   const [isScreening, setIsScreening] = useState(false);
   const [screeningProgress, setScreeningProgress] = useState(0);
   const [screeningStage, setScreeningStage] = useState('');
@@ -101,13 +101,13 @@ export const ResumeScreenerPage = () => {
     }
   }, [selectedJob]);
 
-  // Handle File Selection
-  const handleFileChange = (e) => {
-    const files = Array.from(e.target.files || []);
+  const processSelectedFiles = (fileList) => {
+    const files = Array.from(fileList || []);
     if (!files.length) return;
 
     const validFiles = files.filter(f => {
-      const ext = f.name.substring(f.name.lastIndexOf('.')).toLowerCase();
+      const idx = f.name.lastIndexOf('.');
+      const ext = idx !== -1 ? f.name.substring(idx).toLowerCase() : '';
       return ext === '.pdf' || ext === '.docx';
     });
 
@@ -115,7 +115,44 @@ export const ResumeScreenerPage = () => {
       showToast('Only PDF and DOCX files are allowed', 'warning');
     }
 
-    setUploadedFiles(prev => [...prev, ...validFiles]);
+    if (validFiles.length > 0) {
+      setUploadedFiles(prev => [...prev, ...validFiles]);
+    }
+  };
+
+  // Handle File Selection
+  const handleFileChange = (e) => {
+    processSelectedFiles(e.target.files);
+    e.target.value = '';
+  };
+
+  const handleDragEnter = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(true);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isDragOver) setIsDragOver(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setIsDragOver(false);
+    }
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
+    if (e.dataTransfer?.files?.length) {
+      processSelectedFiles(e.dataTransfer.files);
+    }
   };
 
   // Upload and Screen Files
@@ -259,23 +296,22 @@ export const ResumeScreenerPage = () => {
   });
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-y-auto bg-slate-50 text-slate-800 p-6 md:p-8">
+    <div className="flex-1 flex flex-col min-w-0 w-full text-slate-800 touch-pan-y">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200 gap-4">
-        <div>
-          <div className="flex items-center space-x-2 text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">
-            <Sparkles className="w-4 h-4" />
-            <span>Thozhil Product Module 3</span>
-          </div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
-            AI Resume Screener & Candidate Ranker
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 border-b border-slate-200 gap-4 min-w-0">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold text-blue-600 mb-1">
+            Module 03 · Candidate Screening
+          </p>
+          <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
+            Resume Screener &amp; Candidate Ranker
           </h1>
           <p className="text-sm text-slate-500 mt-0.5">
             Automated multi-factor resume parsing, semantic qualification matching, and automated candidate ranking.
           </p>
         </div>
 
-        <div className="flex items-center space-x-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 min-w-0">
           <Button
             variant="outline"
             size="sm"
@@ -356,7 +392,15 @@ export const ResumeScreenerPage = () => {
 
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-200 hover:border-blue-400 rounded-xl p-5 text-center cursor-pointer transition-all bg-slate-50/50 hover:bg-blue-50/20 group"
+              onDragEnter={handleDragEnter}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              className={`border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-all group ${
+                isDragOver
+                  ? 'border-blue-500 bg-blue-50/50 scale-[1.01]'
+                  : 'border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-blue-50/20'
+              }`}
             >
               <input
                 ref={fileInputRef}
@@ -401,8 +445,8 @@ export const ResumeScreenerPage = () => {
               onClick={handleUploadAndScreen}
               disabled={uploading || isScreening || uploadedFiles.length === 0}
             >
-              <Sparkles className="w-4 h-4 mr-1.5" />
-              {uploading || isScreening ? 'Processing Resumes...' : 'Upload & Run AI Screening'}
+              <FileCheck className="w-4 h-4 mr-1.5" />
+              {uploading || isScreening ? 'Processing Resumes...' : 'Upload & Screen Resumes'}
             </Button>
           </div>
         </div>
@@ -413,7 +457,7 @@ export const ResumeScreenerPage = () => {
         <div className="mb-6 p-4 rounded-xl bg-blue-600 text-white shadow-md animate-pulse">
           <div className="flex items-center justify-between text-xs font-semibold mb-2">
             <span className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 animate-spin" />
+              <RefreshCw className="w-4 h-4 animate-spin" />
               {screeningStage}
             </span>
             <span>{screeningProgress}%</span>
@@ -611,9 +655,9 @@ export const ResumeScreenerPage = () => {
 
               {/* AI Qualitative Explanation */}
               <div>
-                <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px] mb-2 flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-blue-600" />
-                  AI Screener Evaluation Summary
+                <h4 className="font-semibold text-slate-900 text-xs mb-2 flex items-center gap-1.5">
+                  <FileCheck className="w-4 h-4 text-blue-600" />
+                  Screener Evaluation Summary
                 </h4>
                 <p className="text-slate-600 leading-relaxed bg-blue-50/40 p-3.5 rounded-xl border border-blue-100">
                   {selectedCandidate.explanation}

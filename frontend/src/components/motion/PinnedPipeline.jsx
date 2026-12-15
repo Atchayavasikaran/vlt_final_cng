@@ -28,7 +28,7 @@ const PIPELINE_STEPS = [
   },
   {
     step: '02',
-    title: 'AI Resume Screener & Skill Taxonomy',
+    title: 'Resume Screener & Skill Taxonomy',
     sub: 'TF-IDF & Gemini Multi-Factor Scoring',
     icon: FileCheck2,
     desc: 'Automated high-throughput PDF/DOCX parsing extracts skill sets, analyzes experience relevance, and computes structured candidate match scores.',
@@ -39,7 +39,7 @@ const PIPELINE_STEPS = [
   {
     step: '03',
     title: 'Practical Work & Sprint Log Review',
-    sub: 'AI Project Analyser',
+    sub: 'Project Analyser',
     icon: FileText,
     desc: 'Interns and contributors submit sprint deliverables and code files. Multi-LLM audit engines evaluate architectural risk, maintainability, and code quality.',
     metrics: ['Sprint-level audit', 'Audio critique generation', 'Risk indexing'],
@@ -48,8 +48,8 @@ const PIPELINE_STEPS = [
   },
   {
     step: '04',
-    title: 'Conversational AI Video Interview',
-    sub: 'AI Video Interviewer Suite',
+    title: 'Conversational Video Interview',
+    sub: 'Video Interviewer Suite',
     icon: Video,
     desc: 'Real-time multilingual voice turns with Sarvam AI STT/TTS, active proctoring observers, face-tracking alerts, and comprehensive scorecard breakdowns.',
     metrics: ['Low-latency audio loop', 'Window blur detection', '4-axis scorecard'],
@@ -59,7 +59,7 @@ const PIPELINE_STEPS = [
   {
     step: '05',
     title: 'Isolated Multi-Language Coding',
-    sub: 'AI Coding Interviewer Sandbox',
+    sub: 'Coding Interviewer Sandbox',
     icon: Code2,
     desc: 'Air-gapped execution across Python 3.12, Node 20, C++ GCC 13, and Java 17. Hard 256MB RAM caps, 1 CPU quota, network isolation, and strict 10s SIGKILL limits.',
     metrics: ['network_mode: none', 'cap_drop: ALL', '10s SIGKILL timeout'],
@@ -116,9 +116,9 @@ export const PinnedPipeline = () => {
         {/* Section Header */}
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-800 pb-8">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-mono text-blue-400 mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-400 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-              Autonomous Recruitment Machine
+              Unified Recruitment Engine
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-white">
               The 6-Stage Recruitment Pipeline

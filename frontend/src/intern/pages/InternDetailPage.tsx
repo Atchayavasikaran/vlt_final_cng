@@ -118,7 +118,7 @@ export const InternDetailPage: React.FC = () => {
               <div className="flex items-center gap-3">
                 <FileText className="w-5 h-5 text-blue-600" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-900">AI Resume Screener</p>
+                  <p className="text-xs font-semibold text-slate-900">Resume Screener</p>
                   <p className="text-[11px] text-slate-500">Parsing & Keyword Fit</p>
                 </div>
               </div>
@@ -129,7 +129,7 @@ export const InternDetailPage: React.FC = () => {
               <div className="flex items-center gap-3">
                 <Video className="w-5 h-5 text-indigo-600" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-900">AI Video Interviewer</p>
+                  <p className="text-xs font-semibold text-slate-900">Video Interviewer</p>
                   <p className="text-[11px] text-slate-500">Communication & Depth</p>
                 </div>
               </div>
@@ -140,7 +140,7 @@ export const InternDetailPage: React.FC = () => {
               <div className="flex items-center gap-3">
                 <FolderKanban className="w-5 h-5 text-purple-600" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-900">AI Project Analyser</p>
+                  <p className="text-xs font-semibold text-slate-900">Project Analyser</p>
                   <p className="text-[11px] text-slate-500">Repository Review</p>
                 </div>
               </div>
@@ -151,7 +151,7 @@ export const InternDetailPage: React.FC = () => {
               <div className="flex items-center gap-3">
                 <Code2 className="w-5 h-5 text-emerald-600" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-900">AI Coding Interviewer</p>
+                  <p className="text-xs font-semibold text-slate-900">Coding Interviewer</p>
                   <p className="text-[11px] text-slate-500">Monaco Execution</p>
                 </div>
               </div>

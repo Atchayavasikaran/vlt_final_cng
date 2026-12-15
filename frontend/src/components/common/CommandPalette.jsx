@@ -10,8 +10,7 @@ import {
   Settings, 
   ExternalLink, 
   FileText, 
-  UserPlus, 
-  Sparkles,
+  UserPlus,
   Command,
   X,
   ArrowRight

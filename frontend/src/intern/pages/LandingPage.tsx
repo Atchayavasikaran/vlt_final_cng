@@ -11,7 +11,6 @@ import {
   LineChart, 
   FileCheck2, 
   FileText, 
-  Sparkles, 
   ShieldCheck,
   UserCheck,
   Building2,
@@ -68,10 +67,10 @@ export const LandingPage: React.FC = () => {
           {/* Brand */}
           <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => navigate('/')}>
             <div className="flex items-center gap-2 font-black text-xl text-[#0B1C30]">
-              <Sparkles className="w-6 h-6 text-[#1D78F8]" />
+              <ShieldCheck className="w-6 h-6 text-[#1D78F8]" />
               <span>Thozhil</span>
             </div>
-            <span className="text-[11px] font-bold text-[#1D78F8] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#1D78F8] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
               Unified Platform
             </span>
           </div>
@@ -131,7 +130,7 @@ export const LandingPage: React.FC = () => {
                           </div>
                           <div>
                             <div className="text-xs font-bold text-slate-800 group-hover:text-[#1D78F8] transition-colors">
-                              AI Video Interviewer
+                              Video Interviewer
                             </div>
                             <div className="text-[11px] text-slate-500 font-normal leading-tight mt-0.5">
                               Conversational automated video assessments & speech analysis
@@ -139,7 +138,7 @@ export const LandingPage: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* 2. AI Resume Screener */}
+                        {/* 2. Resume Screener */}
                         <div 
                           onClick={() => handleProductTouch('/recruiter/resume-screener', 'admin')}
                           className="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer group"
@@ -149,7 +148,7 @@ export const LandingPage: React.FC = () => {
                           </div>
                           <div>
                             <div className="text-xs font-bold text-slate-800 group-hover:text-[#1D78F8] transition-colors">
-                              AI Resume Screener
+                              Resume Screener
                             </div>
                             <div className="text-[11px] text-slate-500 font-normal leading-tight mt-0.5">
                               Intelligent resume parser & JD alignment scoring
@@ -157,7 +156,7 @@ export const LandingPage: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* 3. AI Coding Interviewer */}
+                        {/* 3. Coding Interviewer */}
                         <div 
                           onClick={() => handleProductTouch('/recruiter/coding-assessments', 'admin')}
                           className="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer group"
@@ -167,7 +166,7 @@ export const LandingPage: React.FC = () => {
                           </div>
                           <div>
                             <div className="text-xs font-bold text-slate-800 group-hover:text-[#1D78F8] transition-colors">
-                              AI Coding Interviewer
+                              Coding Interviewer
                             </div>
                             <div className="text-[11px] text-slate-500 font-normal leading-tight mt-0.5">
                               Real-time multi-language sandboxed code execution
@@ -353,7 +352,7 @@ export const LandingPage: React.FC = () => {
             </h1>
 
             <p className="text-sm sm:text-base text-blue-100 max-w-xl leading-relaxed font-normal">
-              One unified platform bringing together Candidate Hardware Checks, AI Video Interviews, Sandboxed Coding Assessments, AI Resume Screening, and Post-Hire Intern Sprint Governance.
+              One unified platform bringing together Candidate Hardware Checks, Video Interviews, Sandboxed Coding Assessments, Resume Screening, and Post-Hire Intern Sprint Governance.
             </p>
 
             {/* Exactly TWO Main Portal Action Cards / Buttons */}
@@ -466,10 +465,9 @@ export const LandingPage: React.FC = () => {
       <section className="bg-slate-50 border-t border-slate-100 py-16 px-6">
         <div className="max-w-[1240px] mx-auto text-center space-y-10">
           <div>
-            <div className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Two Portals • Four Integrated Microservices</span>
-            </div>
+            <p className="text-xs font-semibold text-blue-700 mb-2">
+              Two Portals · Four Integrated Microservices
+            </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               One Unified Ecosystem
             </h2>
@@ -480,20 +478,20 @@ export const LandingPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
             
-            {/* Module 1: AI Project Analyser */}
+            {/* Module 1: Project Analyser */}
             <div 
               onClick={() => handleProductTouch('/authority', 'admin')} 
-              className="p-5 rounded-2xl border border-slate-200 hover:border-blue-500 bg-white shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+              className="p-5 rounded-2xl border border-slate-200 hover:border-blue-500 bg-white shadow-xs hover:shadow-md transition-colors cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <span className="text-[10px] font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                  Module 1 • AI Project Analyser
+                <span className="text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                  Module 1 · Project Analyser
                 </span>
                 <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 mt-3 mb-1">
                   Code Review & Audits
                 </h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  Automated line-level code reviews against sprint deliverables with AI evaluation and voice feedback.
+                  Automated line-level code reviews against sprint deliverables with rubric evaluation and voice feedback.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600">
@@ -502,17 +500,17 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Module 2: AI Video Interviewer */}
+            {/* Module 2: Video Interviewer */}
             <div 
               onClick={() => handleProductTouch('/candidate', 'candidate')} 
-              className="p-5 rounded-2xl border border-slate-200 hover:border-blue-500 bg-white shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+              className="p-5 rounded-2xl border border-slate-200 hover:border-blue-500 bg-white shadow-xs hover:shadow-md transition-colors cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <span className="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                  Module 2 • AI Video Interviewer
+                <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+                  Module 2 · Video Interviewer
                 </span>
                 <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 mt-3 mb-1">
-                  AI Video & Voice Interviews
+                  Video & Voice Interviews
                 </h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
                   Conversational adaptive speech interviews with camera diagnostics and real-time proctoring telemetry.
@@ -524,17 +522,17 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Module 3: AI Resume Screener */}
+            {/* Module 3: Resume Screener */}
             <div 
               onClick={() => handleProductTouch('/recruiter/resume-screener', 'admin')} 
-              className="p-5 rounded-2xl border border-slate-200 hover:border-blue-500 bg-white shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+              className="p-5 rounded-2xl border border-slate-200 hover:border-blue-500 bg-white shadow-xs hover:shadow-md transition-colors cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                  Module 3 • Screener
+                <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  Module 3 · Screener
                 </span>
                 <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 mt-3 mb-1">
-                  AI Resume Screener
+                  Resume Screener
                 </h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
                   Semantic resume parsing, qualification match scoring, gap analysis, and candidate pipeline ranking.
@@ -576,7 +574,7 @@ export const LandingPage: React.FC = () => {
       <footer className="bg-white border-t border-slate-200 py-6 px-6 text-center text-xs text-slate-500">
         <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 font-bold text-slate-800">
-            <Sparkles className="w-4 h-4 text-[#1D78F8]" />
+            <ShieldCheck className="w-4 h-4 text-[#1D78F8]" />
             <span>THOZHIL Unified Platform</span>
           </div>
           <div className="flex items-center gap-6 text-xs text-slate-500">

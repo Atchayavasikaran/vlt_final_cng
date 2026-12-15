@@ -194,7 +194,7 @@ export const InternsListPage: React.FC = () => {
             Intern Details Directory
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Orchestrated candidate records across AI Resume, Video Interview, Project Analysis, and Coding assessments.
+            Orchestrated candidate records across Resume, Video Interview, Project Analysis, and Coding assessments.
           </p>
         </div>
       </div>

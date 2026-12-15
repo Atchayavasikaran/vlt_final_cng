@@ -8,7 +8,6 @@ import {
   AlertCircle,
   RotateCcw,
   Clock,
-  Sparkles,
   Lightbulb,
   Mic,
   MicOff,
@@ -392,10 +391,10 @@ export const CandidatePracticeRoom = () => {
       </header>
 
       {/* Main Split-Screen Workspace */}
-      <div className="flex-1 grid grid-cols-12 gap-0 overflow-hidden">
+      <div className="flex-1 min-h-0 grid grid-cols-12 gap-0 overflow-y-auto lg:overflow-hidden touch-pan-y">
         
         {/* LEFT PANEL: Problem Statement, Test Cases, & AI Hints */}
-        <div className="col-span-12 lg:col-span-5 border-r border-white/10 bg-[#0e1420] flex flex-col h-full overflow-hidden">
+        <div className="col-span-12 lg:col-span-5 border-r border-white/10 bg-[#0e1420] flex flex-col min-h-0 lg:h-full overflow-hidden">
           
           {/* Left Tabs Bar */}
           <div className="h-10 bg-[#141b2d] border-b border-white/10 px-3 flex items-center space-x-1 text-xs shrink-0">
@@ -441,7 +440,7 @@ export const CandidatePracticeRoom = () => {
 
                 <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl space-y-1 text-blue-200">
                   <div className="flex items-center space-x-1.5 font-bold text-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                    <Lightbulb className="w-3.5 h-3.5 text-blue-400" />
                     <span>Practice Articulation Tip:</span>
                   </div>
                   <p className="text-[11px] text-blue-300 leading-snug">

@@ -127,9 +127,9 @@ export const InterviewDetails = () => {
           <span>Back to Assessments</span>
         </button>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center space-x-2.5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
                 {interview.title || interview.jobRole}
               </h1>
@@ -146,7 +146,7 @@ export const InterviewDetails = () => {
             </div>
           </div>
 
-          <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
             <Button
               onClick={() => setEditModalOpen(true)}
               variant="secondary"
@@ -181,12 +181,12 @@ export const InterviewDetails = () => {
           <span className="text-xs font-semibold text-slate-800">Shareable Assessment Link</span>
           <p className="text-[11px] text-slate-500">Candidates can access this specific evaluation directly with this URL.</p>
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto min-w-0">
           <input
             type="text"
             readOnly
             value={candidateInviteLink}
-            className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 w-64 truncate select-all focus:outline-none focus:border-blue-600 shadow-xs"
+            className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 w-full sm:w-64 min-w-0 truncate select-all focus:outline-none focus:border-blue-600 shadow-xs"
           />
           <Button onClick={handleCopyLink} size="xs" variant="secondary">
             {copied ? 'Copied' : 'Copy'}

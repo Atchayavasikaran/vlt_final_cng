@@ -5,8 +5,7 @@ import {
   Clock, 
   FileText, 
   ArrowRight, 
-  CheckCircle2, 
-  Sparkles, 
+  CheckCircle2,
   BookOpen, 
   Calendar, 
   AlertCircle,
@@ -428,9 +427,8 @@ export const CandidateDashboard = () => {
               {/* Distinct Practice Banner - Unlocked */}
               <div className="p-5 bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 rounded-2xl text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm border border-blue-800/50">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2.5 py-0.5 rounded-full inline-flex items-center space-x-1">
-                    <Sparkles className="w-3 h-3 text-blue-300" />
-                    <span>Unlocked Sandbox</span>
+                  <span className="text-[11px] font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/30 px-2.5 py-0.5 rounded-full inline-block">
+                    Unlocked Sandbox
                   </span>
                   <h2 className="text-base font-bold text-white">Candidate Practice Sandbox</h2>
                   <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
@@ -460,9 +458,8 @@ export const CandidateDashboard = () => {
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider bg-slate-100 border border-slate-200 px-2 py-0.5 rounded flex items-center space-x-1">
-                          <Sparkles className="w-3 h-3 text-slate-500" />
-                          <span>Practice Challenge</span>
+                        <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
+                          Practice Challenge
                         </span>
                         <span className="text-[11px] font-semibold text-slate-500">{item.duration} mins</span>
                       </div>

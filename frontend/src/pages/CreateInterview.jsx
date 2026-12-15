@@ -9,8 +9,7 @@ import {
   Trash2,
   CheckCircle,
   Upload,
-  FileText,
-  Sparkles
+  FileText
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Button } from '../components/ui/Button';
@@ -313,7 +312,7 @@ export const CreateInterview = () => {
                 }`}
               >
                 <div className="flex items-center space-x-2">
-                  <Sparkles className={`w-3.5 h-3.5 ${creationMode === 'custom' ? 'text-blue-600' : 'text-slate-400'}`} />
+                  <FileText className={`w-3.5 h-3.5 ${creationMode === 'custom' ? 'text-blue-600' : 'text-slate-400'}`} />
                   <span className="text-xs font-bold text-slate-900">Custom Questions</span>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
@@ -326,7 +325,7 @@ export const CreateInterview = () => {
             {creationMode === 'custom' && (
               <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
                 <div className="flex items-center space-x-2 text-xs font-bold text-slate-800">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                  <FileText className="w-3.5 h-3.5 text-blue-600" />
                   <span>Role & Skill Options</span>
                 </div>
                 

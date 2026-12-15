@@ -1478,5 +1478,59 @@
       "uploaded_at": "2026-09-22T04:08:37.367Z"
     }
   ],
-  "proctoring_observations": []
+  "proctoring_observations": [],
+  "users": [
+    {
+      "id": "usr-demo-recruiter",
+      "email": "recruiter@thozhil.local",
+      "passwordHash": "scrypt$93e1de219de92163ffe08e23d30a5c3e$df71abebad91c89d7f55c7e338a5afc7616f558781e0f5ce730072909949ee23ce44b621ec88146bce32cc1144e8ae2bded0cfb822fe620603df3802d4bde1dd",
+      "name": "Sarah Jenkins",
+      "firstName": "Sarah",
+      "lastName": "Jenkins",
+      "role": "Recruiter Admin",
+      "candidateId": null,
+      "isActive": true,
+      "createdAt": "2026-11-13T06:17:47.687Z"
+    },
+    {
+      "id": "usr-demo-candidate",
+      "email": "candidate@thozhil.local",
+      "passwordHash": "scrypt$c0c17fb32e06de4982b0f3fac51c9f6f$ea5034cd62cb7aea4f9eee3c401f0a5359fed95b0a627fd2c16aaf16de339ee6e76051d042cd18afb103e6b1c16d2bb58ad816e75121db11faa3d9eb82afc6b7",
+      "name": "Alexander Wright",
+      "firstName": "Alexander",
+      "lastName": "Wright",
+      "role": "Candidate",
+      "candidateId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "isActive": true,
+      "createdAt": "2026-11-13T06:17:47.774Z"
+    },
+    {
+      "id": "usr_5565f869-1c1c-4b8b-a0e3-6f8faaf7a062",
+      "email": "arun@gmail.com",
+      "passwordHash": "scrypt$599aa89dd08d25c0245d3e6f74f5c553$ccb2bc0ce03144d4b326ed1f0d2b4d4bb0d193dfa086d381133ceca336f3e76c49ffae29e5c53a65b6b59e4b2250e6bb1a81d5ad02940179ae131b30b90b70c4",
+      "name": "arun",
+      "firstName": "arun",
+      "lastName": "",
+      "role": "Recruiter Admin",
+      "candidateId": null,
+      "isActive": true,
+      "createdAt": "2026-12-13T07:24:50.283Z",
+      "created_at": "2026-12-13T07:24:50.283Z",
+      "updated_at": "2026-12-13T07:24:50.283Z"
+    },
+    {
+      "id": "usr_da71fb51-aa3e-4eaf-9eca-fada7e8a3647",
+      "email": "arey@gmail.com",
+      "passwordHash": "scrypt$9528bcf778bf0b04804e066e73be6b70$62c2a3299b8a97887ebb4c6d017e3a072cdbd6f01f014183710589911c0bad0daecf171f6bd30183c721e55178e2199facc9de3096554a9b76cc1277ec7acd5a",
+      "name": "arey",
+      "firstName": "arey",
+      "lastName": "",
+      "role": "Recruiter Admin",
+      "candidateId": null,
+      "isActive": true,
+      "createdAt": "2026-12-15T03:39:22.597Z",
+      "created_at": "2026-12-15T03:39:22.597Z",
+      "updated_at": "2026-12-15T03:39:22.597Z"
+    }
+  ]
 }

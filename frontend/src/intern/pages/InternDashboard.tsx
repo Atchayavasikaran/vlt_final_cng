@@ -8,7 +8,6 @@ import {
   MicOff,
   Trophy,
   Lightbulb,
-  Sparkles,
   ExternalLink,
   Clock,
   ChevronRight,
@@ -502,7 +501,7 @@ export const InternDashboard: React.FC = () => {
                 className="relative overflow-hidden rounded-2xl border border-emerald-200 dark:border-emerald-800/50 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-slate-900/40 p-5 shadow-sm"
               >
                 <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-400/10 blur-3xl pointer-events-none" />
-                <div className="flex items-start gap-4 relative z-10">
+                <div className="flex flex-wrap items-start gap-4 relative z-10">
                   <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
                     <CheckCircle size={20} className="text-emerald-600 dark:text-emerald-400" />
                   </div>
@@ -524,7 +523,7 @@ export const InternDashboard: React.FC = () => {
                     onClick={() => setIsReportOpen(true)}
                     className="shrink-0 flex items-center gap-2 px-4 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-colors shadow-sm shadow-emerald-500/20"
                   >
-                    <Sparkles size={13} />
+                    <FileText size={13} />
                     View Report
                     <ExternalLink size={12} />
                   </button>
@@ -631,8 +630,8 @@ export const InternDashboard: React.FC = () => {
                       onClick={() => { setSubmittedLog(log); setIsReportOpen(true); }}
                       className="w-full flex items-center justify-center gap-2 py-2 text-[11px] font-bold text-primary hover:text-primary-hover border border-primary/20 hover:border-primary/40 hover:bg-primary/5 rounded-xl transition-all"
                     >
-                      <Sparkles size={11} />
-                      View Full AI Report
+                      <FileText size={11} />
+                      View Full Review Report
                       <ChevronRight size={11} />
                     </button>
                   </motion.div>

@@ -14,12 +14,12 @@ export const Button = ({
   className = '',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer';
+  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-full transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0062D1]/40 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer';
   
   const variants = {
-    primary: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 border border-blue-700 shadow-xs',
-    secondary: 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-400 shadow-xs active:bg-slate-100',
-    outline: 'bg-transparent text-slate-700 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 active:bg-slate-100',
+    primary: 'bg-[#0062D1] text-white hover:bg-[#004EA8] active:bg-[#003E85] border border-[#0062D1] shadow-xs',
+    secondary: 'bg-white text-slate-700 border border-slate-300 hover:bg-[#F5F7FA] hover:text-slate-900 hover:border-slate-400 shadow-xs active:bg-slate-100',
+    outline: 'bg-transparent text-slate-700 border border-slate-300 hover:bg-[#EAF2FE]/60 hover:border-[#0062D1] active:bg-slate-100',
     accent: 'bg-slate-900 text-white hover:bg-slate-800 active:bg-slate-950 border border-slate-950 shadow-xs',
     success: 'bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 border border-emerald-700 shadow-xs',
     danger: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800 border border-red-700 shadow-xs',

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Mic, Volume2, Sparkles, User, Loader2 } from 'lucide-react';
+import { Mic, Volume2, User, Loader2 } from 'lucide-react';
 
 /**
  * Lead AI Interviewer Visual Presence (Ava)

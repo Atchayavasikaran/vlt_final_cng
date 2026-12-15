@@ -54,7 +54,8 @@
 .jp-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 3px;
+  padding: 4px;
+  border-radius: 999px;
   background: var(--n-100);
   border: 1px solid var(--n-200);
 }
@@ -66,21 +67,19 @@
   color: var(--n-600);
   cursor: pointer;
   font: inherit;
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jp-tabs button {
-  padding: 10px;
-  font-size: 12px;
-  font-family: var(--font-mono, monospace);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .jp-tabs button.active {
   color: #fff;
-  background: #000;
+  background: var(--thozhil-brand);
 }
 
 .jp-form {
@@ -288,14 +287,14 @@
   align-items: center;
   justify-content: center;
   min-height: 38px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 999px;
   cursor: pointer;
   font: inherit;
   font-size: 13px;
-  font-weight: 700;
-  transition: background .15s, border-color .15s, transform .15s;
+  font-weight: 600;
+  transition: background-color .15s, border-color .15s, transform .15s;
 }
 
 .jp-button:hover:not(:disabled) {

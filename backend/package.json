@@ -8,6 +8,8 @@
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\"",
+    "check": "node --check server.js && node --check packages/gateway/server.js && node --check apps/interview/server/src/server.js",
+    "test": "npm run check && npm --prefix apps/interview/server test",
     "start": "node server.js",
     "dev": "node server.js",
     "start:dev": "node server.js",

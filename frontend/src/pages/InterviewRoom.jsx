@@ -17,7 +17,6 @@ import {
   Terminal,
   Clock,
   Eye,
-  Sparkles,
   Send,
   RefreshCw,
   ShieldCheck
@@ -518,7 +517,7 @@ export const InterviewRoom = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans select-none text-left relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans select-none text-left relative overflow-x-clip touch-pan-y">
       
       {/* Proctoring Shield Enforcement */}
       <ProctorShield

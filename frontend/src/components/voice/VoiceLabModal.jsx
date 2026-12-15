@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Mic, MicOff, Volume2, Play, Square, Loader2, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mic, MicOff, Volume2, Play, Square, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';

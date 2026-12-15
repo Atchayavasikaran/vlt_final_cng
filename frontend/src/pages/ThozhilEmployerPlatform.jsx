@@ -7,7 +7,6 @@ import {
   Code2,
   ArrowRight,
   ExternalLink,
-  Sparkles,
   ShieldCheck,
   CheckCircle2,
   Server,
@@ -27,13 +26,13 @@ export const ThozhilEmployerPlatform = () => {
   const modules = [
     {
       id: 'm1',
-      badge: 'MODULE 1 • AI PROJECT ANALYSER',
-      title: 'AI Project Analyser',
+      badge: 'Module 1 · Project Analyser',
+      title: 'Project Analyser',
       folder: 'main/intern',
       desc: 'Automated first-level code audits against sprint deliverables. Generates line-level constructive reviews, technical scores, and TTS speech feedback.',
       route: '/employer/loglense',
       standaloneUrl: '/employer/loglense',
-      portLabel: 'Express + AI Service (:5030)',
+      portLabel: 'Express + Analysis Service (:5030)',
       status: 'Online',
       statusColor: 'emerald',
       icon: FileText,
@@ -42,10 +41,10 @@ export const ThozhilEmployerPlatform = () => {
     },
     {
       id: 'm2',
-      badge: 'MODULE 2 • AI VIDEO INTERVIEWER',
-      title: 'AI Video Interviewer',
+      badge: 'Module 2 · Video Interviewer',
+      title: 'Video Interviewer',
       folder: 'project-a',
-      desc: 'Autonomous technical video & conversational voice interviews with real-time Sarvam AI audio processing, proctoring events, and candidate scorecards.',
+      desc: 'Structured technical video & conversational voice interviews with real-time Sarvam audio processing, proctoring events, and candidate scorecards.',
       route: '/employer/interviewx',
       standaloneUrl: '/employer/interviewx',
       portLabel: 'Express + WebSocket (:5000)',
@@ -57,8 +56,8 @@ export const ThozhilEmployerPlatform = () => {
     },
     {
       id: 'm3',
-      badge: 'MODULE 3 • RESUME SCREENER',
-      title: 'Thozhil AI Resume Screener',
+      badge: 'Module 3 · Resume Screener',
+      title: 'Thozhil Resume Screener',
       folder: 'project-b',
       desc: 'Multi-dimensional resume parser and candidate ranking engine. Matches candidates against job specs with semantic skill analysis and PDF report exports.',
       route: '/employer/resume-screener',
@@ -72,8 +71,8 @@ export const ThozhilEmployerPlatform = () => {
     },
     {
       id: 'm4',
-      badge: 'MODULE 4 • CODING ASSESSMENTS',
-      title: 'AI Coding Assessment & Sandboxed IDE',
+      badge: 'Module 4 · Coding Assessments',
+      title: 'Coding Assessment & Sandboxed IDE',
       folder: 'project-d',
       desc: 'Interactive Monaco code workspace with hardened Docker container execution. Evaluates multi-language algorithms with memory and runtime quotas.',
       route: '/employer/coding-assessments',
@@ -107,8 +106,8 @@ export const ThozhilEmployerPlatform = () => {
       {/* Platform Welcome Header */}
       <div className="bg-white border border-slate-200/90 rounded-2xl p-6 md:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center space-x-2 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+          <div className="inline-flex items-center space-x-2 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
             <span>Thozhil Unified Employer Platform</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">

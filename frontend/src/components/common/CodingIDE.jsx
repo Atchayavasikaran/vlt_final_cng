@@ -12,7 +12,6 @@ import {
   AlertCircle,
   FileCode,
   Send,
-  Sparkles,
   Code2,
   Layers,
   Clock,

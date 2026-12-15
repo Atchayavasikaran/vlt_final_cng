@@ -363,11 +363,22 @@ function EmployerPortal({ user, onLogout }) {
 }
 
 function CandidatePortal({ user, onLogout }) {
+  const { search } = useLocation();
   const [active, setActive] = useState('jobs');
   const [jobs, setJobs] = useState([]);
   const [applications, setApplications] = useState([]);
   const [profile, setProfile] = useState({ headline: '', summary: '', location: '', skills: [], education: [], experience: [], resume_filename: null });
-  const [filters, setFilters] = useState({ title: '', company: '', skill: '', location: '', employment_type: '', sort: 'recent' });
+  const [filters, setFilters] = useState(() => {
+    const params = new URLSearchParams(search);
+    return {
+      title: params.get('q') || params.get('role') || '',
+      company: params.get('company') || '',
+      skill: '',
+      location: params.get('location') || '',
+      employment_type: '',
+      sort: 'recent',
+    };
+  });
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -389,7 +400,7 @@ function CandidatePortal({ user, onLogout }) {
   };
 
   useEffect(() => {
-    Promise.all([loadJobs({}), loadApplications(), loadProfile()]).catch((loadError) => setError(messageFrom(loadError)));
+    Promise.all([loadJobs(filters), loadApplications(), loadProfile()]).catch((loadError) => setError(messageFrom(loadError)));
   }, []);
 
   const navigate = async (section) => {

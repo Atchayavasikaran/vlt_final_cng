@@ -1,17 +1,18 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { 
-  Lock, 
-  Mail, 
-  ArrowRight, 
-  Eye, 
-  EyeOff, 
-  Briefcase, 
-  GraduationCap,
-  User,
-  CheckCircle2
-} from 'lucide-react';
+import {
+  LockClosedRegular,
+  MailRegular,
+  ArrowRightRegular,
+  ArrowLeftRegular,
+  EyeRegular,
+  EyeOffRegular,
+  BriefcaseRegular,
+  HatGraduationRegular,
+  PersonRegular,
+  CheckmarkCircleRegular,
+} from '@fluentui/react-icons';
 import { useAuth } from '../context/AuthContext';
 import { useThozhilAuth } from '../context/ThozhilAuthContext';
 import { useApp } from '../context/AppContext';
@@ -122,54 +123,51 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between font-sans relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#F4F5F6] text-slate-900 flex flex-col justify-between font-sans relative overflow-x-hidden">
       {/* Top Header */}
-      <header className="sticky top-0 z-20 flex min-h-[76px] items-center justify-between gap-4 border-b border-slate-200 bg-white/95 backdrop-blur-md px-6 sm:px-12">
+      <header className="sticky top-0 z-20 flex min-h-[68px] items-center justify-between gap-4 border-b border-[#E2E4E9] bg-white/95 backdrop-blur-md px-6 sm:px-12">
         <Link to="/" className="flex items-center gap-3 group">
           <BrandLogo imageClassName="h-8 w-auto max-w-[180px]" caption="Enterprise Talent Platform" className="gap-3" />
         </Link>
 
-        <nav aria-label="Account navigation" className="flex items-center gap-6 text-xs uppercase tracking-wider font-semibold">
-          <Link to="/job-portal" className="text-slate-600 hover:text-blue-700 transition-colors">
+        <nav aria-label="Account navigation" className="flex items-center gap-6 text-xs font-semibold">
+          <Link to="/job-portal" className="text-slate-600 hover:text-[#0062D1] transition-colors">
             Browse Opportunities
           </Link>
           <Link
             to="/"
-            className="text-slate-600 hover:text-blue-700 transition-colors flex items-center gap-1"
+            className="text-slate-600 hover:text-[#0062D1] transition-colors flex items-center gap-1.5"
           >
-            ← Back to Home
+            <ArrowLeftRegular aria-hidden="true" className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
           </Link>
         </nav>
       </header>
 
-      {/* Main Form Centerpiece */}
+      {/* Main Form Centerpiece (Amplitude Focused Card Pattern) */}
       <main className="relative z-10 flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
-        <div className="w-full max-w-lg space-y-6 border border-slate-200 bg-white p-8 sm:p-10 rounded-xl shadow-sm">
+        <div className="w-full max-w-[464px] space-y-6 border border-[#E2E4E9] bg-white p-8 sm:p-9 rounded-2xl shadow-[0_6px_24px_rgba(16,24,40,0.06)]">
           
           {/* Header Title */}
-          <div className="text-left space-y-2 border-b border-slate-100 pb-5">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-blue-700 font-semibold bg-blue-50 px-2.5 py-1 rounded-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" aria-hidden="true" />
-              Secure Identity Gateway
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <div className="text-left space-y-2 border-b border-[#E2E4E9]/80 pb-5">
+            <h1 className="text-2xl sm:text-[30px] font-semibold tracking-[-0.025em] leading-[1.15] text-[#0F172A]">
               {authMode === 'signup' ? 'Create Your Account' : 'Sign In to THOZHIL'}
             </h1>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-[13.5px] text-[#475569] leading-[1.6]">
               {authMode === 'signup' 
-                ? 'Join thousands of professionals and top enterprises hiring with objective intelligence.'
+                ? 'Join professionals and enterprises hiring with structured, objective evaluation.'
                 : 'Select your workspace persona to unlock recruitment workflows or candidate assessments.'}
             </p>
           </div>
 
           {/* Auth Mode Toggle: Sign In vs Sign Up */}
-          <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg">
+          <div className="grid grid-cols-2 gap-1 bg-[#F5F7FA] p-1 rounded-full border border-[#E5E7EB]">
             <button
               type="button"
               onClick={() => setAuthMode('signin')}
-              className={`py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${
+              className={`py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer ${
                 authMode === 'signin'
-                  ? 'bg-white text-blue-700 shadow-sm'
+                  ? 'bg-[#0062D1] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -178,9 +176,9 @@ export const Login = () => {
             <button
               type="button"
               onClick={() => setAuthMode('signup')}
-              className={`py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${
+              className={`py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer ${
                 authMode === 'signup'
-                  ? 'bg-white text-blue-700 shadow-sm'
+                  ? 'bg-[#0062D1] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -193,46 +191,46 @@ export const Login = () => {
             <button
               type="button"
               onClick={() => handleRoleSwitch('admin')}
-              className={`p-3.5 border rounded-lg text-left transition-all duration-200 ${
+              className={`p-3.5 border rounded-xl text-left transition-colors cursor-pointer ${
                 activeRole === 'admin'
-                  ? 'border-blue-600 bg-blue-50/50 text-blue-900 shadow-xs'
+                  ? 'border-[#0062D1] bg-[#EAF2FE]/60 text-slate-900'
                   : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
-                <Briefcase className={`w-4 h-4 ${activeRole === 'admin' ? 'text-blue-700' : 'text-slate-400'}`} />
+                <BriefcaseRegular aria-hidden="true" className={`w-4 h-4 ${activeRole === 'admin' ? 'text-[#0062D1]' : 'text-slate-400'}`} />
                 {activeRole === 'admin' && (
-                  <span className="w-2 h-2 rounded-full bg-blue-600" />
+                  <span className="w-2 h-2 rounded-full bg-[#0062D1]" />
                 )}
               </div>
               <div className="text-xs font-bold tracking-tight text-slate-900">
                 Employer / Recruiter
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">
-                Hiring & Deliberation
+                Hiring &amp; Deliberation
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => handleRoleSwitch('candidate')}
-              className={`p-3.5 border rounded-lg text-left transition-all duration-200 ${
+              className={`p-3.5 border rounded-xl text-left transition-colors cursor-pointer ${
                 activeRole === 'candidate'
-                  ? 'border-blue-600 bg-blue-50/50 text-blue-900 shadow-xs'
+                  ? 'border-[#0062D1] bg-[#EAF2FE]/60 text-slate-900'
                   : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
-                <GraduationCap className={`w-4 h-4 ${activeRole === 'candidate' ? 'text-blue-700' : 'text-slate-400'}`} />
+                <HatGraduationRegular aria-hidden="true" className={`w-4 h-4 ${activeRole === 'candidate' ? 'text-[#0062D1]' : 'text-slate-400'}`} />
                 {activeRole === 'candidate' && (
-                  <span className="w-2 h-2 rounded-full bg-blue-600" />
+                  <span className="w-2 h-2 rounded-full bg-[#0062D1]" />
                 )}
               </div>
               <div className="text-xs font-bold tracking-tight text-slate-900">
                 Candidate / Seeker
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">
-                Jobs & Evaluations
+                Jobs &amp; Evaluations
               </div>
             </button>
           </div>
@@ -241,16 +239,16 @@ export const Login = () => {
             {/* Full Name in Sign Up mode */}
             {authMode === 'signup' && (
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
+                  <PersonRegular aria-hidden="true" className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
                   <input
                     type="text"
                     {...register('fullName', { required: authMode === 'signup' ? 'Full name is required' : false })}
-                    placeholder="e.g. Ramesh Kumar"
-                    className="w-full py-2.5 pl-10 pr-4 text-sm font-sans border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all"
+                    placeholder="e.g. Ramesh Kumar…"
+                    className="w-full py-2.5 pl-10 pr-4 text-sm font-sans border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:border-[#0062D1] focus-visible:ring-2 focus-visible:ring-[#0062D1]/25 transition-colors"
                   />
                 </div>
                 {errors.fullName && (
@@ -261,17 +259,18 @@ export const Login = () => {
 
             {/* Email Field */}
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                 {activeRole === 'admin' ? 'Work Email Address' : 'Email Address'}
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
+                <MailRegular aria-hidden="true" className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
                 <input
                   type="email"
                   {...register('email', { required: 'Email address is required' })}
                   placeholder="name@company.com"
                   autoComplete="email"
-                  className="w-full py-2.5 pl-10 pr-4 text-sm font-sans border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all"
+                  spellCheck={false}
+                  className="w-full py-2.5 pl-10 pr-4 text-sm font-sans border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:border-[#0062D1] focus-visible:ring-2 focus-visible:ring-[#0062D1]/25 transition-colors"
                 />
               </div>
               {errors.email && (
@@ -282,26 +281,26 @@ export const Login = () => {
             {/* Password Field */}
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   Password
                 </label>
               </div>
               <div className="relative">
-                <Lock className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
+                <LockClosedRegular aria-hidden="true" className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   {...register('password', { required: 'Password is required' })}
                   placeholder="••••••••••••"
                   autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'}
-                  className="w-full py-2.5 pl-10 pr-10 text-sm font-sans border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all"
+                  className="w-full py-2.5 pl-10 pr-10 text-sm font-sans border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:border-[#0062D1] focus-visible:ring-2 focus-visible:ring-[#0062D1]/25 transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-700"
+                  className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-700 cursor-pointer"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? <EyeOffRegular className="w-4 h-4" /> : <EyeRegular className="w-4 h-4" />}
                 </button>
               </div>
               {errors.password && (
@@ -312,25 +311,25 @@ export const Login = () => {
             {/* Confirm Password Field (Sign Up Only) */}
             {authMode === 'signup' && (
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                   Retype Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
+                  <LockClosedRegular aria-hidden="true" className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
                     {...register('confirmPassword', { required: authMode === 'signup' ? 'Please retype your password' : false })}
                     placeholder="••••••••••••"
                     autoComplete="new-password"
-                    className="w-full py-2.5 pl-10 pr-10 text-sm font-sans border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all"
+                    className="w-full py-2.5 pl-10 pr-10 text-sm font-sans border border-slate-300 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:border-[#0062D1] focus-visible:ring-2 focus-visible:ring-[#0062D1]/25 transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-700"
+                    className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-700 cursor-pointer"
                   >
-                    {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showConfirmPassword ? <EyeOffRegular className="w-4 h-4" /> : <EyeRegular className="w-4 h-4" />}
                   </button>
                 </div>
                 {errors.confirmPassword && (
@@ -342,28 +341,28 @@ export const Login = () => {
             {/* Password Security Verification Checklist (Sign Up Only) */}
             {authMode === 'signup' && (
               <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-2 text-xs">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                <div className="text-[11px] font-semibold text-slate-700">
                   Password Requirements:
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-600 font-medium">
                   <div className={`flex items-center gap-1.5 ${passwordCriteria.hasMinLength ? 'text-emerald-700 font-semibold' : ''}`}>
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${passwordCriteria.hasMinLength ? 'text-emerald-600' : 'text-slate-300'}`} />
+                    <CheckmarkCircleRegular aria-hidden="true" className={`w-3.5 h-3.5 ${passwordCriteria.hasMinLength ? 'text-emerald-600' : 'text-slate-300'}`} />
                     <span>At least 8 characters</span>
                   </div>
                   <div className={`flex items-center gap-1.5 ${passwordCriteria.hasUppercase ? 'text-emerald-700 font-semibold' : ''}`}>
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${passwordCriteria.hasUppercase ? 'text-emerald-600' : 'text-slate-300'}`} />
+                    <CheckmarkCircleRegular aria-hidden="true" className={`w-3.5 h-3.5 ${passwordCriteria.hasUppercase ? 'text-emerald-600' : 'text-slate-300'}`} />
                     <span>One uppercase letter (A-Z)</span>
                   </div>
                   <div className={`flex items-center gap-1.5 ${passwordCriteria.hasNumber ? 'text-emerald-700 font-semibold' : ''}`}>
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${passwordCriteria.hasNumber ? 'text-emerald-600' : 'text-slate-300'}`} />
+                    <CheckmarkCircleRegular aria-hidden="true" className={`w-3.5 h-3.5 ${passwordCriteria.hasNumber ? 'text-emerald-600' : 'text-slate-300'}`} />
                     <span>One number (0-9)</span>
                   </div>
                   <div className={`flex items-center gap-1.5 ${passwordCriteria.hasSpecialChar ? 'text-emerald-700 font-semibold' : ''}`}>
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${passwordCriteria.hasSpecialChar ? 'text-emerald-600' : 'text-slate-300'}`} />
+                    <CheckmarkCircleRegular aria-hidden="true" className={`w-3.5 h-3.5 ${passwordCriteria.hasSpecialChar ? 'text-emerald-600' : 'text-slate-300'}`} />
                     <span>One special symbol (!@#$)</span>
                   </div>
                   <div className={`sm:col-span-2 flex items-center gap-1.5 ${passwordCriteria.hasMatch ? 'text-emerald-700 font-semibold' : ''}`}>
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${passwordCriteria.hasMatch ? 'text-emerald-600' : 'text-slate-300'}`} />
+                    <CheckmarkCircleRegular aria-hidden="true" className={`w-3.5 h-3.5 ${passwordCriteria.hasMatch ? 'text-emerald-600' : 'text-slate-300'}`} />
                     <span>Passwords match</span>
                   </div>
                 </div>
@@ -374,28 +373,28 @@ export const Login = () => {
             <button
               type="submit"
               disabled={authLoading || (authMode === 'signup' && !passwordCriteria.allPassed)}
-              className={`w-full py-3 px-4 rounded-lg font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
+              className={`w-full py-3 px-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
                 authMode === 'signup' && !passwordCriteria.allPassed
                   ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                  : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow-md'
+                  : 'bg-[#0062D1] hover:bg-[#004EA8] text-white cursor-pointer'
               }`}
             >
               <span>
                 {authLoading 
-                  ? 'Authenticating...' 
+                  ? 'Authenticating…' 
                   : authMode === 'signup' 
                     ? `Create ${activeRole === 'admin' ? 'Employer' : 'Candidate'} Account`
                     : `Sign In to ${activeRole === 'admin' ? 'Employer Portal' : 'Candidate Workspace'}`}
               </span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRightRegular aria-hidden="true" className="w-4 h-4" />
             </button>
           </form>
 
           {/* Quick Footer Links */}
           <div className="pt-2 text-center text-xs text-slate-500">
             Looking for open listings?{' '}
-            <Link to="/job-portal" className="font-semibold text-blue-700 hover:underline">
-              Explore Active Opportunities →
+            <Link to="/job-portal" className="font-semibold text-[#0062D1] hover:underline">
+              Explore Active Opportunities
             </Link>
           </div>
 
@@ -404,7 +403,7 @@ export const Login = () => {
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
-        &copy; {new Date().getFullYear()} THOZHIL Ecosystem · Enterprise Career & Autonomous Evaluation Platform.
+        &copy; {new Date().getFullYear()} THOZHIL Ecosystem | Engineering Hiring and Evaluation Platform.
       </footer>
     </div>
   );

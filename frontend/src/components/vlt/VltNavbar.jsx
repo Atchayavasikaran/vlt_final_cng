@@ -1,176 +1,169 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Cpu } from 'lucide-react';
-import { VltButton } from './VltButton';
+import { Menu, X, Cpu, ArrowUpRight } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
-import { MOTION_CONFIG } from '../../config/motion';
 
 export const VltNavbar = ({ isDark = false }) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-    let ticking = false;
-
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const diff = currentScrollY - lastScrollY;
-
-          // Detect scrolled distance
-          setScrolled(currentScrollY > MOTION_CONFIG.navbar.scrolledAt);
-
-          // Detect direction for auto-hiding
-          if (Math.abs(diff) > MOTION_CONFIG.navbar.threshold) {
-            if (diff > 0 && currentScrollY > MOTION_CONFIG.navbar.hideOffset) {
-              setHidden(true);
-            } else {
-              setHidden(false);
-            }
-            lastScrollY = currentScrollY;
-          }
-
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
+  const handleSectionAnchor = (e, sectionId) => {
+    if (location.pathname === '/') {
+      e.preventDefault();
+      setMobileMenuOpen(false);
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.replaceState(null, '', `/#${sectionId}`);
+      }
+    }
+  };
+
   const navClasses = [
-    'fixed top-0 left-0 right-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-    hidden ? '-translate-y-full' : 'translate-y-0',
+    'fixed top-0 left-0 right-0 z-50 transition-all duration-200',
     scrolled
       ? isDark
-        ? 'bg-[#071324]/95 backdrop-blur-md border-b border-slate-800 shadow-sm'
-        : 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs'
+        ? 'bg-[#0F172A]/95 backdrop-blur-sm border-b border-slate-800 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.2)]'
+        : 'bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0] shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]'
       : isDark
-      ? 'bg-[#071324]/40 backdrop-blur-sm border-b border-transparent'
-      : 'bg-white/70 backdrop-blur-sm border-b border-transparent',
+      ? 'bg-[#0F172A]/90 backdrop-blur-sm border-b border-slate-800/60'
+      : 'bg-white border-b border-[#E2E8F0]',
   ].join(' ');
 
-  const textClasses = isDark ? 'text-white' : 'text-slate-900';
-  const mutedClasses = isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-blue-700';
+  const linkClass = isDark
+    ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-200'
+    : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium text-[#475569] hover:text-[#0073E6] hover:bg-blue-50/70 transition-all duration-200';
 
   return (
-    <header className={navClasses} style={{ height: 'var(--nav-h, 88px)' }}>
-      <div className="max-w-[1600px] mx-auto h-full px-6 md:px-12 flex items-center justify-between">
+    <header className={navClasses} style={{ height: 'var(--nav-h, 72px)' }}>
+      <div className="max-w-[1360px] mx-auto h-full px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
         
-        {/* Left: Brand Identity */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <BrandLogo 
-            imageClassName="h-8 w-auto max-w-[170px]" 
-            caption="Enterprise Platform" 
-            className="gap-3" 
+        {/* Brand Identity */}
+        <Link to="/" className="flex items-center gap-2.5 shrink-0">
+          <BrandLogo
+            imageClassName={`h-7 sm:h-8 w-auto max-w-[165px] ${isDark ? 'brightness-0 invert' : ''}`}
+            caption="Enterprise Platform"
+            className="gap-2.5"
           />
         </Link>
 
-        {/* Center: Module Navigation Links */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.14em]">
-          <Link 
-            to="/job-portal" 
-            className={`${mutedClasses} hover:${textClasses} transition-colors duration-200`}
-          >
+        {/* Primary Desktop Links */}
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1.5">
+          <Link to="/job-portal" className={linkClass}>
             Seek Thozhil
           </Link>
-          <a 
-            href="#modules" 
-            className={`${mutedClasses} hover:${textClasses} transition-colors duration-200`}
+          <a
+            href="/#modules"
+            onClick={(e) => handleSectionAnchor(e, 'modules')}
+            className={linkClass}
           >
             Modules
           </a>
-          <a 
-            href="#sandbox" 
-            className={`${mutedClasses} hover:${textClasses} transition-colors duration-200 flex items-center gap-1.5`}
+          <a
+            href="/#sandbox"
+            onClick={(e) => handleSectionAnchor(e, 'sandbox')}
+            className={linkClass}
           >
-            <Cpu className="w-3.5 h-3.5 text-neutral-500" />
-            AI Coding Sandbox
+            <Cpu className="w-3.5 h-3.5 text-[#94A3B8]" />
+            <span>Coding Sandbox</span>
           </a>
         </nav>
 
-        {/* Right: Actions */}
-        <div className="hidden sm:flex items-center gap-4">
+        {/* Right Actions */}
+        <div className="hidden sm:flex items-center gap-2.5 shrink-0">
           <Link
             to="/login"
             state={{ defaultTab: 'candidate' }}
-            className={`text-xs font-bold uppercase tracking-[0.14em] px-3 py-2 ${mutedClasses} hover:${textClasses} transition-colors`}
+            className={`px-4 py-2 rounded-full text-[13px] font-medium border transition-all duration-200 ${
+              isDark
+                ? 'border-slate-700 text-slate-200 hover:border-white hover:text-white'
+                : 'border-[#E2E8F0] text-[#0F172A] hover:border-blue-300 hover:text-[#0073E6] bg-white hover:bg-blue-50/40'
+            }`}
           >
             Candidate Sign In
           </Link>
 
-          <VltButton
+          <Link
             to="/login"
             state={{ defaultTab: 'admin' }}
-            variant="solid"
-            size="sm"
-            showArrow
+            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#0073E6] hover:bg-[#005BB5] text-white text-[13px] font-semibold shadow-xs transition-all duration-200"
           >
-            Employer Portal
-          </VltButton>
+            <span>Employer Portal</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
-        {/* Mobile Hamburger Toggle */}
+        {/* Mobile Menu Toggle */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`lg:hidden p-2 ${textClasses}`}
+          className={`lg:hidden p-2 rounded-full transition-colors duration-200 ${isDark ? 'text-white hover:bg-white/10' : 'text-[#0F172A] hover:bg-[#F8FAFC]'}`}
           aria-label="Toggle menu"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div 
-          className={`lg:hidden fixed inset-x-0 top-[88px] min-h-[calc(100vh-88px)] p-6 flex flex-col justify-between ${
-            isDark ? 'bg-black text-white' : 'bg-white text-black'
+        <div
+          className={`lg:hidden fixed inset-x-0 top-[72px] min-h-[calc(100vh-72px)] p-6 flex flex-col justify-between border-t ${
+            isDark ? 'bg-[#0F172A] text-white border-slate-800' : 'bg-white text-[#0F172A] border-[#E2E8F0]'
           }`}
           data-lenis-prevent
         >
-          <nav className="flex flex-col gap-6 text-sm font-semibold uppercase tracking-[0.14em] pt-4">
-            <Link to="/job-portal" className="py-2 border-b border-black/10">
+          <nav className="flex flex-col gap-2 pt-2">
+            <Link
+              to="/job-portal"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-2xl text-sm font-semibold text-[#0F172A] hover:bg-blue-50 hover:text-[#0073E6] transition-colors"
+            >
               Seek Thozhil - Job Platform
             </Link>
-            <a href="#modules" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-black/10">
-              Capabilities & Modules
+            <a
+              href="/#modules"
+              onClick={(e) => handleSectionAnchor(e, 'modules')}
+              className="px-4 py-3 rounded-2xl text-sm font-semibold text-[#0F172A] hover:bg-blue-50 hover:text-[#0073E6] transition-colors"
+            >
+              Capabilities &amp; Modules
             </a>
-            <a href="#sandbox" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-black/10">
-              AI Coding Sandbox
+            <a
+              href="/#sandbox"
+              onClick={(e) => handleSectionAnchor(e, 'sandbox')}
+              className="px-4 py-3 rounded-2xl text-sm font-semibold text-[#0F172A] hover:bg-blue-50 hover:text-[#0073E6] transition-colors"
+            >
+              Coding Sandbox
             </a>
           </nav>
 
           <div className="flex flex-col gap-3 pb-8">
-            <VltButton
+            <Link
               to="/login"
               state={{ defaultTab: 'admin' }}
-              variant="solid"
-              size="md"
-              className="w-full justify-center"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-3 rounded-full bg-[#0073E6] hover:bg-[#005BB5] text-white text-center text-sm font-semibold transition-colors"
             >
               Sign In as Employer / Admin
-            </VltButton>
-            <VltButton
+            </Link>
+            <Link
               to="/login"
               state={{ defaultTab: 'candidate' }}
-              variant="outline"
-              size="md"
-              className="w-full justify-center"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-3 rounded-full border border-[#E2E8F0] text-[#0F172A] text-center text-sm font-semibold"
             >
               Sign In as Candidate
-            </VltButton>
+            </Link>
           </div>
         </div>
       )}

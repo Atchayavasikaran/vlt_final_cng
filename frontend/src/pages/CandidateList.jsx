@@ -138,11 +138,11 @@ export const CandidateList = () => {
   const activeInterviews = (interviews || []).filter(i => i.status === 'Active' || !i.status);
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col min-w-0 w-full text-left font-sans text-slate-900 touch-pan-y">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-        <div>
-          <div className="flex items-center space-x-2.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 min-w-0">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Candidates</h1>
             <span className="text-xs font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">
               {candidates?.length || 0} total
@@ -152,14 +152,16 @@ export const CandidateList = () => {
             Review candidate profiles, assessment status, overall performance scores, and evaluation reports.
           </p>
         </div>
-        <Button
-          onClick={() => setInviteModalOpen(true)}
-          variant="primary"
-          size="sm"
-          icon={UserPlus}
-        >
-          Invite Candidate
-        </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            onClick={() => setInviteModalOpen(true)}
+            variant="primary"
+            size="sm"
+            icon={UserPlus}
+          >
+            Invite Candidate
+          </Button>
+        </div>
       </div>
 
       {/* Summary Metrics Bar */}
@@ -191,7 +193,7 @@ export const CandidateList = () => {
       {/* Filter & Search Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Status Filter Tabs */}
-        <div className="inline-flex p-1 bg-slate-100 rounded-lg border border-slate-200 space-x-1">
+        <div className="inline-flex flex-wrap max-w-full p-1 bg-slate-100 rounded-lg border border-slate-200 gap-1">
           {[
             { id: 'ALL', label: 'All' },
             { id: 'Completed', label: 'Evaluated' },

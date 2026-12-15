@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, CheckCircle2, AlertOctagon, HelpCircle, ChevronDown, ChevronUp, Cpu, Award, Volume2, Play, Pause, Square } from 'lucide-react';
+import { CheckCircle2, AlertOctagon, HelpCircle, ChevronDown, ChevronUp, Cpu, Award, Volume2, Play, Pause, Square } from 'lucide-react';
 import type { AIReview } from '../context/InternContext';
 import { ProgressRing, Card } from './PremiumComponents';
 

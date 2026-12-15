@@ -32,7 +32,7 @@ export const StatCounter = ({
           const startTime = performance.now();
 
           const updateCount = (currentTime) => {
-            const elapsed  = currentTime - startTime;
+            const elapsed  = Math.max(0, currentTime - startTime);
             const progress = Math.min(1, elapsed / duration);
             // Quartic ease-out approximation
             const eased    = 1 - Math.pow(1 - progress, 4);
@@ -57,11 +57,11 @@ export const StatCounter = ({
 
   return (
     <div ref={elementRef} className="flex flex-col">
-      <div className="text-4xl sm:text-5xl md:text-6xl font-bold font-sans tracking-tight tabular-nums">
+      <div className="text-4xl sm:text-5xl font-semibold font-sans tracking-[-0.03em] text-[#0F172A] tabular-nums">
         {prefix}{count.toLocaleString()}{suffix}
       </div>
       {label && (
-        <span className="text-xs uppercase tracking-[0.14em] font-mono text-neutral-500 mt-2 block">
+        <span className="text-xs font-medium text-[#4B5563] mt-1.5 block">
           {label}
         </span>
       )}

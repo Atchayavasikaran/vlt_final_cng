@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
-  Sparkles,
   Award,
   CheckCircle2,
   AlertOctagon,

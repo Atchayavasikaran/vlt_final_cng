@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, ArrowUpDown, Clock, FileText, Calendar, Sparkles, ChevronRight, Cpu } from 'lucide-react';
+import { Search, Filter, ArrowUpDown, Clock, FileText, Calendar, ChevronRight, Cpu } from 'lucide-react';
 import { useApp } from '../context/InternContext';
 import type { WorkLog } from '../context/InternContext';
 import { Card, Button, Input } from '../components/PremiumComponents';

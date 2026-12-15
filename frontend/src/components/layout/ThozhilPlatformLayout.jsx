@@ -8,7 +8,6 @@ import {
   FileText,
   LogOut,
   ChevronDown,
-  Sparkles,
   ExternalLink,
   ShieldCheck,
   Building2,
@@ -40,7 +39,7 @@ export const ThozhilPlatformLayout = ({ children, targetRole = 'employer' }) => 
     ? [
         {
           id: 'm1',
-          name: 'AI Project Analyser',
+          name: 'Project Analyser',
           path: '/employer/loglense',
           icon: FileText,
           badge: 'Module 1',
@@ -49,7 +48,7 @@ export const ThozhilPlatformLayout = ({ children, targetRole = 'employer' }) => 
         },
         {
           id: 'm2',
-          name: 'AI Video Interviewer',
+          name: 'Video Interviewer',
           path: '/employer/interviewx',
           icon: Video,
           badge: 'Module 2',
@@ -58,7 +57,7 @@ export const ThozhilPlatformLayout = ({ children, targetRole = 'employer' }) => 
         },
         {
           id: 'm3',
-          name: 'AI Resume Screener',
+          name: 'Resume Screener',
           path: '/employer/resume-screener',
           icon: FileCheck2,
           badge: 'Module 3',
@@ -67,7 +66,7 @@ export const ThozhilPlatformLayout = ({ children, targetRole = 'employer' }) => 
         },
         {
           id: 'm4',
-          name: 'AI Coding Assessments',
+          name: 'Coding Assessments',
           path: '/employer/coding-assessments',
           icon: Code2,
           badge: 'Module 4',
@@ -78,7 +77,7 @@ export const ThozhilPlatformLayout = ({ children, targetRole = 'employer' }) => 
     : [
         {
           id: 'm1',
-          name: 'AI Project Analyser Work Log',
+          name: 'Project Analyser Work Log',
           path: '/candidate/loglense',
           icon: FileText,
           badge: 'Module 1',
@@ -87,7 +86,7 @@ export const ThozhilPlatformLayout = ({ children, targetRole = 'employer' }) => 
         },
         {
           id: 'm2',
-          name: 'AI Video Interviewer Room',
+          name: 'Video Interviewer Room',
           path: '/candidate/interviewx',
           icon: Video,
           badge: 'Module 2',
